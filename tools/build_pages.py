@@ -73,10 +73,8 @@ def fill(html):
             .replace("{{SITE}}", SITE).replace("{{UNS}}", UNS))
 
 
-DIE = ('<svg class="die" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7"/>'
-       '<circle cx="8" cy="8" r="3.2"/><circle cx="22" cy="8" r="3.2"/><circle cx="15" cy="15" r="3.2"/>'
-       '<circle cx="8" cy="22" r="3.2"/><circle cx="22" cy="22" r="3.2"/></svg>')
-BRAND = ('<span class="brand-lockup"><span class="brand-word">getrecruiters' + DIE + '</span>'
+BRAND = ('<img class="brand-mark" src="img/sfg-mark.png" alt="" width="38" height="45">'
+         '<span class="brand-text"><span class="brand-name">GetRecruiters.com</span>'
          '<span class="brand-tag">Recruiters for Anything</span></span>')
 
 NAV = '''
@@ -113,7 +111,7 @@ FOOTER = '''
         <a href="index.html" class="brand-chip" aria-label="GetRecruiters Group — home">
           ''' + BRAND + '''
         </a>
-        <p>Dedicated virtual recruiters and recruiter staffing — a division of NorthPoint Search Group, recruiting for 20+ years.</p>
+        <p>Dedicated virtual recruiters and recruiter staffing — a division of NorthPoint Search Group, recruiting since 1998.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
@@ -423,6 +421,20 @@ def faq_html():
 # Job titles that count as recruiting / HR roles for the hero card.
 HOME_HEAD = ''
 
+GUIDE = '''
+<!-- ── Salary guide banner ────────────────────── -->
+<a class="guide-band" href="salary-guide.html">
+  <div class="container guide-band-inner">
+    <span class="guide-band-cover" aria-hidden="true">2027<small>Salary Guide</small></span>
+    <div class="guide-band-text">
+      <strong>New: the 2027 Recruiter Salary Guide</strong>
+      <span>Use 2026 applicant data to plan your 2027 hiring. Median base salary ask: $82.5K.</span>
+    </div>
+    <span class="guide-band-go">Get the Free Guide &rarr;</span>
+  </div>
+</a>
+'''
+
 HOME = '''
 <section class="home-hero">
   <div class="home-hero-inner">
@@ -490,12 +502,12 @@ HOME = '''
       <h2>Why GetRecruiters</h2>
       <div class="why-stats">
         <div>
-          <b>20+</b>
-          <span>Years recruiting</span>
+          <b>Since 1998</b>
+          <span>Recruiting since 1998</span>
         </div>
         <div>
-          <b>1,000+</b>
-          <span>Candidate video intros</span>
+          <b>1,200+</b>
+          <span>Candidate video intros on 100X Recruiting</span>
         </div>
       </div>
     </div>
@@ -643,7 +655,7 @@ VIRTUAL = page_hero("Virtual Recruiters", "Dedicated <em>Virtual Recruiters</em>
         <div class="tool-card">
           <div class="tool-ico">[[ico:video]]</div>
           <div><h4>Video Introductions</h4><p>See how candidates communicate before the first call — not just a PDF.</p>
-            <div style="margin-top:14px;"><div class="mini-stat-num">1,000+</div><div class="mini-stat-label">Candidate Video Intros Filmed</div></div></div>
+            <div style="margin-top:14px;"><div class="mini-stat-num">1,200+</div><div class="mini-stat-label">Candidate video intros on 100X Recruiting</div></div></div>
         </div>
         <div class="tool-card">
           <div class="tool-ico">[[ico:wrench]]</div>
@@ -851,9 +863,9 @@ ABOUT = page_hero("About Us", "About GetRecruiters",
         <p style="color:var(--text-muted);line-height:1.85;margin-bottom:18px;">Demand for recruiters is up everywhere — especially in data centers and mission-critical construction, the skilled trades, healthcare, public accounting, and financial services. So we put experienced recruiters on your openings: a dedicated virtual recruiter who works as part of your team, or recruiters you hire onto your own staff.</p>
         <p style="color:var(--text-muted);line-height:1.85;margin-bottom:32px;">Either way, you get recruiters who already know your industry — and a team behind them that has done this thousands of times.</p>
         <div class="mini-stats">
-          <div><div class="mini-stat-num">20+</div><div class="mini-stat-label">Years Recruiting</div></div>
+          <div><div class="mini-stat-num">Since 1998</div><div class="mini-stat-label">Recruiting since 1998</div></div>
           <div><div class="mini-stat-num">105+</div><div class="mini-stat-label">Years Combined Experience</div></div>
-          <div><div class="mini-stat-num">1,000+</div><div class="mini-stat-label">Candidate Video Intros</div></div>
+          <div><div class="mini-stat-num">1,200+</div><div class="mini-stat-label">Candidate video intros on 100X Recruiting</div></div>
         </div>
       </div>
       <div>
@@ -1027,9 +1039,9 @@ var n=document.getElementById('r-notes');if(n&&!n.value)n.value="I'd like to tal
   <div class="container">
     <div class="stats-box" style="margin:0;">
       <div class="stat-item"><div class="stat-num">48–72 hrs</div><div class="stat-label">Average Shortlist Delivery</div></div>
-      <div class="stat-item"><div class="stat-num">1,000+</div><div class="stat-label">Candidate Video Intros Filmed</div></div>
+      <div class="stat-item"><div class="stat-num">1,200+</div><div class="stat-label">Candidate video intros on 100X Recruiting</div></div>
       <div class="stat-item"><div class="stat-num">105+</div><div class="stat-label">Years Combined Experience</div></div>
-      <div class="stat-item"><div class="stat-num">20+</div><div class="stat-label">Years Recruiting &amp; Staffing</div></div>
+      <div class="stat-item"><div class="stat-num">Since 1998</div><div class="stat-label">Recruiting since 1998</div></div>
     </div>
   </div>
 </section>
