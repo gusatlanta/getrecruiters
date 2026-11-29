@@ -90,6 +90,7 @@ NAV = '''
       <ul class="nav-links" id="navLinks">
         <li><a href="virtual-recruiters.html">Virtual Recruiters</a></li>
         <li><a href="hire-recruiters.html">Hire Recruiters</a></li>
+        <li><a href="https://100xrecruiting.com/hiring-club/join?b=getrecruiters">Hiring Club</a></li>
         <li><a href="about.html#industries">Industries</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="partners.html">Partner Program</a></li>
