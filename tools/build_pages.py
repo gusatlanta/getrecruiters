@@ -432,10 +432,10 @@ GUIDE = '''
 <!-- ── Salary guide banner ────────────────────── -->
 <a class="guide-band" href="salary-guide.html">
   <div class="container guide-band-inner">
-    <span class="guide-band-cover" aria-hidden="true">2026<small>Salary Guide</small></span>
+    <span class="guide-band-cover" aria-hidden="true">2027<small>Salary Guide</small></span>
     <div class="guide-band-text">
-      <strong>New: the 2026 Recruiter Salary Guide</strong>
-      <span>What recruiters are asking to be paid, from 154 recruiters who applied with us in 2026. Typical ask: $80K.</span>
+      <strong>New: the 2027 Recruiter Salary Guide</strong>
+      <span>Use 2026 applicant data to plan your 2027 hiring. Median base salary ask: $80K.</span>
     </div>
     <span class="guide-band-go">Get the Free Guide &rarr;</span>
   </div>
@@ -1639,8 +1639,8 @@ AI = '''
       </article>
       <article class="ai-tile">
         <p class="ai-figure">$80K</p>
-        <p>The typical pay ask, based on 98 people. It comes from 154 recruiters who applied with us in 2026.</p>
-        <a href="salary-guide.html">Get the 2026 Recruiter Salary Guide →</a>
+        <p>Median desired base salary among 98 respondents in our 2026 recruiter applicant sample. Use it as a starting point for 2027 hiring budgets, not as a market-wide rate.</p>
+        <a href="salary-guide.html">Get the 2027 Recruiter Salary Guide →</a>
       </article>
     </div>
   </div>
@@ -1735,9 +1735,9 @@ SALARY = '''
 <!-- ── Opt-in Hero ────────────────────────────── -->
 <section class="optin-hero">
   <div class="container">
-    <div class="hero-badge">Free · 7 pages</div>
-    <h1>Know What Recruiters<br>Expect to Be Paid</h1>
-    <p>What we're seeing from 154 recruiters who applied with us in 2026. Every number shows how many people it rests on.</p>
+    <div class="hero-badge">Free · 2027 Planning Edition</div>
+    <h1>2027 Recruiter Salary Guide</h1>
+    <p>Plan your 2027 hiring budget with pay expectations and work preferences from 154 recruiters who applied with us between January and October 2026. These are candidate-reported salary asks, not 2027 salaries or a market-wide survey.</p>
   </div>
 </section>
 
@@ -1761,6 +1761,7 @@ SALARY = '''
           <li>Where they'll work: hybrid, in the office, or remote</li>
           <li>Why they're looking, in their own words</li>
           <li>How long people stay in their jobs, from the BLS</li>
+          <li>A 2027 budget checklist for direct hire and contract recruiting</li>
         </ul>
         <p class="sg-note">Only group totals are shown. No one's individual answers are in the guide. Groups under 5 people are left out.</p>
       </div>
@@ -1770,9 +1771,9 @@ SALARY = '''
           <div class="sg-head">
             <div>
               <h3>Get the Salary Guide</h3>
-              <p class="form-intro">7 pages. Download it right away.</p>
+              <p class="form-intro">Free PDF. Download it right away.</p>
             </div>
-            <img class="sg-cover" src="img/getrecruiters-recruiters-cover.png" alt="Cover of the GetRecruiters Salary Guide 2026: Recruiters" width="92" height="119">
+            <img class="sg-cover" src="img/getrecruiters-recruiters-cover-2027.png" alt="Cover of the 2027 GetRecruiters Recruiter Salary Guide" width="92" height="119">
           </div>
           <input type="hidden" name="brand" value="gr">
           <input type="hidden" name="guide" value="recruiters">
@@ -1787,7 +1788,7 @@ SALARY = '''
         </form>
         <div class="sg-done" id="g-done" hidden>
           <h3>Your guide is ready.</h3>
-          <a class="btn btn-primary btn-lg" href="downloads/GetRecruiters-Salary-Guide-2026-Recruiters.pdf">Download the PDF</a>
+          <a class="btn btn-primary btn-lg" href="downloads/GetRecruiters-Salary-Guide-2027-Recruiters.pdf">Download the PDF</a>
           <a href="downloads/getrecruiters-salary-guide-recruiters.html">Or read it online</a>
           <p class="form-note">Hiring now? <a href="request-talent.html">Tell us who you need</a> and we'll send your Fab Five™.</p>
         </div>
@@ -1822,8 +1823,8 @@ PAGES = [
     ("ai-recruiting.html", "Recruit in ChatGPT, Claude, Grok or Gemini | GetRecruiters Group",
      "Tell Scout who you need in plain words. It finds people, scores every match and lines up the best ones, right in the AI app you already use.",
      AI, None, AI_HEAD),
-    ("salary-guide.html", "2026 Recruiter Salary Guide | GetRecruiters Group",
-     "What recruiters are asking to be paid: pay asks by title, pay setup and work setup, from 154 recruiters who applied with us in 2026. Free download.",
+    ("salary-guide.html", "2027 Recruiter Salary Guide | GetRecruiters Group",
+     "Plan your 2027 recruiter hiring budget with salary asks and work preferences from 154 GetRecruiters applicants in January–October 2026. Free download.",
      SALARY, None, SALARY_HEAD),
 ]
 
