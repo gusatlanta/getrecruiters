@@ -435,7 +435,7 @@ GUIDE = '''
     <span class="guide-band-cover" aria-hidden="true">2027<small>Salary Guide</small></span>
     <div class="guide-band-text">
       <strong>New: the 2027 Recruiter Salary Guide</strong>
-      <span>Use 2026 applicant data to plan your 2027 hiring. Median base salary ask: $80K.</span>
+      <span>Use 2026 applicant data to plan your 2027 hiring. Median base salary ask: $82.5K.</span>
     </div>
     <span class="guide-band-go">Get the Free Guide &rarr;</span>
   </div>
@@ -1638,8 +1638,8 @@ AI = '''
         <p class="ai-tile-note">Sample screening answer, with a 0:58 video résumé recorded for this job.</p>
       </article>
       <article class="ai-tile">
-        <p class="ai-figure">$80K</p>
-        <p>Median desired base salary among 98 respondents in our 2026 recruiter applicant sample. Use it as a starting point for 2027 hiring budgets, not as a market-wide rate.</p>
+        <p class="ai-figure">$82.5K</p>
+        <p>Median desired base salary among 102 respondents in our January–November 2026 recruiter applicant sample. Use it as a starting point for 2027 hiring budgets, not as a market-wide rate.</p>
         <a href="salary-guide.html">Get the 2027 Recruiter Salary Guide →</a>
       </article>
     </div>
@@ -1737,7 +1737,7 @@ SALARY = '''
   <div class="container">
     <div class="hero-badge">Free · 2027 Planning Edition</div>
     <h1>2027 Recruiter Salary Guide</h1>
-    <p>Plan your 2027 hiring budget with pay expectations and work preferences from 154 recruiters who applied with us between January and October 2026. These are candidate-reported salary asks, not 2027 salaries or a market-wide survey.</p>
+    <p>Plan your 2027 hiring budget with pay expectations and work preferences from 136 recruiter applicants in our records from January 2 through November 28, 2026. These are candidate-reported salary asks, not 2027 salaries or a market-wide survey.</p>
   </div>
 </section>
 
@@ -1749,9 +1749,9 @@ SALARY = '''
         <h2 class="section-title" style="font-size:1.6rem;">Typical Asks by Title</h2>
         <table class="sg-table"><tbody>
           <tr><td>Recruiter / Talent Acquisition</td><td class="n">$80K</td></tr>
-          <tr><td>Senior Recruiter</td><td class="n">$110K</td></tr>
+          <tr><td>Recruiting Manager / Director</td><td class="n">$120K</td></tr>
         </tbody></table>
-        <p class="sg-note">Desired base salary, median, from people who applied with us (January–October 2026): 91 for Recruiter / Talent Acquisition and 5 for Senior Recruiter. The guide also has the middle-half range and the lowest pay people say they'd take.</p>
+        <p class="sg-note">Median desired base salary, January–November 2026: 90 responses for Recruiter / Talent Acquisition and 6 for Recruiting Manager / Director. The manager and director result is based on a small sample. The guide also shows the middle half of the responses.</p>
         <ul class="sg-inside">
           <li>How they want to be paid</li>
           <li>Years of full-cycle recruiting</li>
@@ -1824,7 +1824,7 @@ PAGES = [
      "Tell Scout who you need in plain words. It finds people, scores every match and lines up the best ones, right in the AI app you already use.",
      AI, None, AI_HEAD),
     ("salary-guide.html", "2027 Recruiter Salary Guide | GetRecruiters Group",
-     "Plan your 2027 recruiter hiring budget with salary asks and work preferences from 154 GetRecruiters applicants in January–October 2026. Free download.",
+     "Plan your 2027 recruiter hiring budget with salary asks and work preferences from 136 recruiter applicants in January–November 2026. Free download.",
      SALARY, None, SALARY_HEAD),
 ]
 
