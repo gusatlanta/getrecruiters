@@ -20,6 +20,7 @@ Data center and mission-critical recruiters, construction and skilled trades rec
 - Home: https://www.getrecruiters.com/
 - Virtual recruiters: https://www.getrecruiters.com/virtual-recruiters.html
 - Hire recruiters: https://www.getrecruiters.com/hire-recruiters.html
+- Search recruiter talent (type a job title such as Technical Recruiter or Sourcer to see blinded profiles of recruiters ready to work, then pick up to five and ask about them): https://www.getrecruiters.com/search-recruiters.html
 - AI recruiting (Scout, the 100X AI recruiting assistant, inside ChatGPT, Claude, Grok or Gemini): https://www.getrecruiters.com/ai-recruiting.html
 - 2027 Recruiter Salary Guide (free planning edition based on 136 recruiter applicants in January–November 2026): https://www.getrecruiters.com/salary-guide.html
 - About: https://www.getrecruiters.com/about.html
