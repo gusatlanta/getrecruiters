@@ -96,7 +96,7 @@ window.switchMegaTab = function (tab, btn) {
         }
       } catch (err) {
         if (btn) { btn.disabled = false; btn.textContent = orig; }
-        alert('Something went wrong — please email gus@stafffinancial.com or call 404-250-0790.');
+        alert('Please call 404-250-0790.');
       }
     });
   });
