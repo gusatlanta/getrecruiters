@@ -80,9 +80,10 @@
         <li><a href="hire-recruiters.html">Hire Recruiters</a></li>
         <li><a href="about.html#industries">Industries</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="partners.html">Partner Program</a></li>
+        
       </ul>
       <div class="nav-ctas">
+        <a href="contact.html?topic=join-team#contact-form" class="btn btn-outline-dark">Join Our Team</a>
         <a href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener" class="btn btn-outline-dark">Job Board</a>
         <a href="request-talent.html" class="btn btn-primary">Get a Recruiter</a>
       </div>
@@ -121,7 +122,7 @@
         </div>
       </div>
 
-      <div class="form-card">
+      <div class="form-card" id="contact-form" style="scroll-margin-top: 100px;">
         <h3>Send Us a Message</h3>
         <p class="form-intro">We'll get back to you within one business day.</p>
         <form data-form="getrecruiters-contact" action="mailto:gus@stafffinancial.com" method="POST" enctype="text/plain">
@@ -137,7 +138,7 @@
             <div class="form-group"><label for="m-company">Company</label><input type="text" id="m-company" name="company" class="form-control"></div>
             <div class="form-group"><label for="m-topic">I'm…</label>
               <select id="m-topic" name="topic" class="form-control">
-                <option>Looking for recruiting help</option><option>A recruiter looking for a new role</option><option>Interested in the Partner Program</option><option>Something else</option>
+                <option>Looking for recruiting help</option><option>A recruiter looking for a new role</option><option value="Interested in joining the GetRecruiters team">Interested in joining your team</option><option>Something else</option>
               </select>
             </div>
           </div>
@@ -170,7 +171,7 @@
           <li><a href="salary-guide.html">Salary Guide</a></li>
           <li><a href="about.html#industries">Industries</a></li>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="partners.html">Partner Program</a></li>
+          <li><a href="contact.html?topic=join-team#contact-form">Join Our Team</a></li>
           <li><a href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener">Job Board ↗</a></li>
         </ul>
       </div>
@@ -194,6 +195,19 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  if (new URLSearchParams(location.search).get("topic") !== "join-team") return;
+  var card = document.getElementById("contact-form");
+  if (!card) return;
+  var topic = card.querySelector("#m-topic");
+  if (topic) topic.value = "Interested in joining the GetRecruiters team";
+  var title = card.querySelector("h2, h3");
+  if (title) title.textContent = "Join Our Team";
+  var intro = card.querySelector(".form-intro");
+  if (intro) intro.textContent = "Tell us about your recruiting experience and the roles or industries you know best.";
+})();
+</script>
 <script src="js/main.js"></script>
 </body>
 </html>
