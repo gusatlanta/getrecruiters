@@ -88,6 +88,7 @@ NAV = '''
       <ul class="nav-links" id="navLinks">
         <li><a href="virtual-recruiters.html">Virtual Recruiters</a></li>
         <li><a href="hire-recruiters.html">Hire Recruiters</a></li>
+        <li><a href="https://100xrecruiting.com/hiring-club/join?b=getrecruiters">Hiring Club</a></li>
         <li><a href="about.html#industries">Industries</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="partners.html">Partner Program</a></li>
@@ -467,7 +468,7 @@ HOME = '''
 
 <section class="home-band" id="insights">
   <div class="container">
-    <h2>Hiring Trends and Insights</h2>
+    <h2>Hiring Reports</h2>
     <div class="insight-wrap">
       <div class="insight-track" id="insightTrack">
         <a class="insight-card" href="salary-guide.html">
