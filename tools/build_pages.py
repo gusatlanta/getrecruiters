@@ -528,7 +528,7 @@ HOME = '''
     </div>
     <div class="home-hero-photo">
       <!-- Photo already used on the virtual recruiters page. Unsplash License. https://unsplash.com/photos/1573496359142-b8d87734a5a2 -->
-      <img src="img/home-hero.jpg" alt="Recruiter reviewing work on a laptop" width="900" height="1100">
+      <img src="img/home-hero.webp" alt="Recruiter reviewing work on a laptop" width="900" height="1100">
     </div>
   </div>
 </section>
@@ -551,19 +551,19 @@ HOME = '''
     <div class="insight-wrap">
       <div class="insight-track" id="insightTrack">
         <a class="insight-card" href="salary-guide.html">
-          <img src="img/home-salary-card.jpg" alt="2027 Recruiter Salary Guide">
+          <img src="img/home-salary-card.webp" alt="2027 Recruiter Salary Guide" loading="lazy">
           <h3>2027 Recruiter Salary Guide</h3>
           <p>Use 2026 applicant data to plan your 2027 hiring.</p>
         </a>
         <a class="insight-card" href="virtual-recruiters.html#rpo">
           <!-- Photo already used on the about page. Unsplash License. https://unsplash.com/photos/1521737604893-d14cc237f11d -->
-          <img src="img/home-insight-team.jpg" alt="Recruiters working as a team" loading="lazy">
+          <img src="img/home-insight-team.webp" alt="Recruiters working as a team" loading="lazy">
           <h3>RPO for a New Site</h3>
           <p>A recruiting team for a new plant, data center, or office.</p>
         </a>
         <a class="insight-card" href="about.html#industries">
           <!-- Photo: Unsplash License. https://unsplash.com/photos/1552664730-d307ca884978 -->
-          <img src="img/home-insight-work.jpg" alt="">
+          <img src="img/home-insight-work.webp" alt="" loading="lazy">
           <h3>Recruiters for Every Industry</h3>
           <p>Data centers, the trades, healthcare, public accounting, and financial services.</p>
         </a>
@@ -599,14 +599,14 @@ HOME = '''
     <div class="help-grid">
       <div class="help-art">
         <!-- Photo: Unsplash License. https://unsplash.com/photos/1551836022-d5d88e9218df -->
-        <img src="img/home-help.jpg" alt="Two people working together at a laptop" width="1200" height="800">
+        <img src="img/home-help.webp" loading="lazy" alt="Two people working together at a laptop" width="1200" height="800">
       </div>
       <div>
         <div class="help-row">
           <div class="help-ico" aria-hidden="true">1</div>
           <div>
             <h3>Help you hire, your way</h3>
-            <p>Contract, temp, or Direct Hire. You pick the path for the seat.</p>
+            <p>Temp, Temp-to-Hire, or Direct Hire. You pick the path for the seat.</p>
           </div>
         </div>
         <div class="help-row">
@@ -650,9 +650,9 @@ HOME = '''
              https://unsplash.com/photos/1573497019940-1c28c88b4f3e
              https://unsplash.com/photos/1560250097-0b93528c311a
              https://unsplash.com/photos/1519085360753-af0119f7cbe7 -->
-        <img class="tp1" src="img/home-talent-1.jpg" alt="">
-        <img class="tp2" src="img/home-talent-2.jpg" alt="">
-        <img class="tp3" src="img/home-talent-3.jpg" alt="">
+        <img class="tp1" src="img/home-talent-1.webp" loading="lazy" alt="">
+        <img class="tp2" src="img/home-talent-2.webp" loading="lazy" alt="">
+        <img class="tp3" src="img/home-talent-3.webp" loading="lazy" alt="">
       </div>
     </div>
   </div>
@@ -694,7 +694,7 @@ VIRTUAL = page_hero("Virtual Recruiters", "Dedicated <em>Virtual Recruiters</em>
         <ul class="checklist">
 ''' + check_items(INCLUDED) + '''
         </ul>
-        <a href="request-talent.html" class="btn btn-primary">Get a Virtual Recruiter</a>
+        <a href="request-talent.html" class="btn btn-primary">Get Started</a>
       </div>
       <div class="svc-aside">
         <div class="aside-ico">[[ico:target]]</div>
@@ -725,7 +725,7 @@ VIRTUAL = page_hero("Virtual Recruiters", "Dedicated <em>Virtual Recruiters</em>
           <li>Dedicated account manager and weekly reporting</li>
           <li>Works alongside your existing HR team</li>
         </ul>
-        <a href="request-talent.html" class="btn btn-primary">Tell Us About Your Project</a>
+        <a href="request-talent.html" class="btn btn-primary">Get Started</a>
       </div>
       <div class="tool-cards">
         <div class="tool-card">
@@ -753,7 +753,7 @@ VIRTUAL = page_hero("Virtual Recruiters", "Dedicated <em>Virtual Recruiters</em>
         <ol class="num-steps">
         ''' + AUDIENCE_STEPS + '''
         </ol>
-        <a href="request-talent.html" class="btn btn-white">Build My Candidate Audience</a>
+        <a href="request-talent.html" class="btn btn-white">Get Started</a>
       </div>
       <div class="svc-aside">
         <div class="aside-ico">[[ico:users]]</div>
@@ -857,15 +857,15 @@ HIRE = page_hero("Hire Recruiters", "Hire <em>Recruiters</em> for Your Team",
     ["Rapid deployment — often within 48–72 hours", "Assignments from a few weeks to 12+ months",
      "We handle payroll, taxes, and workers' comp", "Recruiters who already know your industry",
      "Scale a whole recruiting team up or down"],
-    "Request a Temp Recruiter", "clock", "Best For",
+    "Get Started", "clock", "Best For",
     ["Hiring surges and seasonal peaks", "New plants, sites, and data center builds", "Leave and vacancy coverage",
      "Backlogs of open requisitions", "Pilots before adding headcount"],
     "Fee Structure", "Bill rate per hour — no placement fee") + svc_block(
-    "Temp-to-Hire", "Temp-to-Hire", "Temp-to-Hire Recruiters",
+    "temp-to-hire", "Temp-to-Hire", "Temp-to-Hire Recruiters",
     "Start a recruiter as a temp and move them to your payroll when you're sure of the fit. It lowers the risk for both sides — and works well while headcount approval is in progress.",
     ["Typical temp period of 90–180 days", "They work on your team from day one", "Conversion fee agreed upfront",
      "Ideal when headcount approval is in progress", "They learn your hiring managers before converting"],
-    "Explore Temp-to-Hire", "refresh", "Best For",
+    "Get Started", "refresh", "Best For",
     ["First recruiter for a growing company", "New positions with evolving scope", "Teams under a hiring freeze",
      "Roles where team fit is critical", "Building a recruiting function from scratch"],
     "Fee Structure", "Bill rate as a temp; reduced conversion fee when you hire them") + svc_block(
@@ -874,7 +874,7 @@ HIRE = page_hero("Hire Recruiters", "Hire <em>Recruiters</em> for Your Team",
     ["Deep intake call — roles, hiring managers, ATS, and team", "Active and passive candidate sourcing",
      "Screening questionnaire answers with every résumé", "Reference and background coordination",
      "Offer negotiation and onboarding support", "Replacement guarantee included"],
-    "Start a Direct Hire Search", "award", "Best For",
+    "Get Started", "award", "Best For",
     ["Industry recruiters — data centers, trades, healthcare, accounting, finance", "Talent acquisition managers and directors",
      "Heads of talent and recruiting operations", "Sourcers and recruiting coordinators", "HR generalists and HR business partners"],
     "Fee Structure", "Contingency — fee applies only upon successful placement", dark=True) + '''
@@ -944,7 +944,6 @@ ABOUT = page_hero("About Us", "About GetRecruiters",
         <div class="mini-stats">
           <div><div class="mini-stat-num">Since 2005</div><div class="mini-stat-label">Recruiting since 2005</div></div>
           <div><div class="mini-stat-num">105+</div><div class="mini-stat-label">Years Combined Experience</div></div>
-          <div><div class="mini-stat-num">1,200+</div><div class="mini-stat-label">Candidate video intros on 100X Recruiting</div></div>
         </div>
       </div>
       <div>
@@ -965,10 +964,10 @@ ABOUT = page_hero("About Us", "About GetRecruiters",
     <div class="diff-grid">
 ''' + "\n".join([
     diff("target", "Recruiters Who Know Your Industry", "Data centers, the trades, healthcare, public accounting, financial services — we match recruiters who already speak your candidates' language."),
-    diff("users", "Rent or Hire — Your Choice", "A dedicated virtual recruiter on your openings, or a recruiter on your own staff as Temp, Temp-to-Hire, or Direct Hire."),
+    diff("users", "A Recruiter on Your Team", "Add a dedicated recruiter for your open jobs, or hire one as Temp, Temp-to-Hire, or Direct Hire."),
     diff("zap", "Fast Pipelines", "Our candidate database, the major job boards, and our private LinkedIn groups put candidates in front of you quickly."),
     diff("clipboard", "Custom Screening Questionnaires", "Every résumé arrives with the candidate's answers to your questions — before the first call."),
-    diff("video", "Video Introductions", "See how candidates communicate before you spend time on a phone screen."),
+    diff("video", "Video intros", "Candidates are invited to record an optional video intro."),
     diff("shield", "Guaranteed &amp; Fully Back-Officed", "Every Direct Hire is backed by our replacement guarantee, and every temp runs through our Employer of Record back office."),
 ]) + '''
     </div>
@@ -1000,7 +999,7 @@ ABOUT = page_hero("About Us", "About GetRecruiters",
     <ul class="checklist">
       <li><strong>Your team first.</strong> Your recruiter works inside your process, with your hiring managers.</li>
       <li><strong>Depth over volume.</strong> A few right-fit candidates beat a stack of maybe-fits every time.</li>
-      <li><strong>Discretion.</strong> Confidential searches and blinded profiles protect clients and candidates alike.</li>
+      <li><strong>Discretion.</strong> We keep names private until you say yes. That protects clients and candidates.</li>
       <li><strong>Straight answers.</strong> Honest feedback on the market, pay, and candidates — even when it's not what you hoped to hear.</li>
     </ul>
   </div>
@@ -1072,7 +1071,7 @@ REQUEST = '''
             <div class="form-group"><label for="r-type">What do you need? *</label>
               <select id="r-type" name="hire_type" class="form-control" required>
                 <option value="" disabled selected>Select</option>
-                <option>Dedicated virtual recruiter</option><option>Temp recruiter</option><option>Temp-to-perm recruiter</option>
+                <option>Dedicated virtual recruiter</option><option>Temp recruiter</option><option>Temp-to-Hire recruiter</option>
                 <option>Direct hire recruiter or TA leader</option><option>RPO / project recruiting team</option><option>Not sure yet</option>
               </select>
             </div>
@@ -1118,7 +1117,6 @@ var n=document.getElementById('r-notes');if(n&&!n.value)n.value="I'd like to tal
   <div class="container">
     <div class="stats-box" style="margin:0;">
       <div class="stat-item"><div class="stat-num">48–72 hrs</div><div class="stat-label">Average Shortlist Delivery</div></div>
-      <div class="stat-item"><div class="stat-num">1,200+</div><div class="stat-label">Candidate video intros on 100X Recruiting</div></div>
       <div class="stat-item"><div class="stat-num">105+</div><div class="stat-label">Years Combined Experience</div></div>
       <div class="stat-item"><div class="stat-num">Since 2005</div><div class="stat-label">Recruiting since 2005</div></div>
     </div>
@@ -1393,7 +1391,7 @@ SALARY = '''
         <div class="sg-done" id="g-done" hidden>
           <h3>Your guide is ready.</h3>
           <a class="btn btn-primary btn-lg" href="downloads/GetRecruiters-Salary-Guide-2027-Recruiters.pdf">Download the PDF</a>
-          <a href="downloads/getrecruiters-salary-guide-recruiters.html">Or read it online</a>
+          <a href="downloads/getrecruiters-salary-guide-recruiters-2027.html">Or read it online</a>
           <p class="form-note">Hiring now? <a href="request-talent.html">Tell us who you need</a> and we'll send your Fab Five™.</p>
         </div>
       </div>
@@ -1403,33 +1401,33 @@ SALARY = '''
 '''
 
 PAGES = [
+    ("index.html", "Recruiter Staffing & Dedicated Recruiters | GetRecruiters",
+     "GetRecruiters is a recruiting firm. Add a dedicated recruiter, staff your team, or use RPO. Temp, Temp-to-Hire, or Direct Hire.",
+     HOME, None, HOME_HEAD),
+    ("virtual-recruiters.html", "Dedicated Recruiters for Your Team | GetRecruiters",
+     "A dedicated recruiter works your open jobs with your team. Add one person, or use RPO for a new site.",
+     VIRTUAL, None, ""),
+    ("hire-recruiters.html", "Hire Temp, Temp-to-Hire, Direct Hire | GetRecruiters",
+     "Hire recruiters for your team. Choose Temp, Temp-to-Hire, or Direct Hire.",
+     HIRE, None, ""),
+    ("about.html", "About Our Recruiting Firm | GetRecruiters",
+     "GetRecruiters is a recruiting firm and a division of NorthPoint Search Group. We have recruited since 2005.",
+     ABOUT, None, ""),
+    ("request-talent.html", "Get Started with a Recruiter | GetRecruiters",
+     "Tell us the role. We match you with a dedicated recruiter or start a search for your team.",
+     REQUEST, None, ""),
+    ("contact.html", "Contact Our Recruiting Firm | GetRecruiters",
+     "Call 404-250-0790 or send a message. GetRecruiters is a recruiting firm in Atlanta.",
+     CONTACT, None, ""),
+    ("partners.html", "Partner With Our Recruiting Firm | GetRecruiters",
+     "Know a company that needs recruiters? Introduce them. We do the recruiting.",
+     PARTNERS, None, ""),
+    ("salary-guide.html", "2027 Recruiter Salary Guide | GetRecruiters",
+     "Plan 2027 recruiter pay with asks from 136 applicants in our records, January through November 2026.",
+     SALARY, None, SALARY_HEAD),
     ("preview.html", "Preview Candidates | GetRecruiters",
      "Preview candidates by job title and ZIP. Names stay off this page.",
      PREVIEW, None, PREVIEW_HEAD),
-    ("index.html","Virtual Recruiters &amp; Recruiter Staffing | GetRecruiters Group",
-     "Rent a dedicated virtual recruiter or hire recruiters for your team. Temp, Temp-to-Hire, or Direct Hire. Data centers, trades, healthcare, public accounting, financial services, and more.",
-     HOME, None, HOME_HEAD),
-    ("virtual-recruiters.html", "Dedicated Virtual Recruiters | GetRecruiters Group",
-     "A dedicated recruiter who works your openings as part of your team — sourcing, screening, and scheduling — without adding headcount.",
-     VIRTUAL, None, ""),
-    ("hire-recruiters.html", "Hire Recruiters: Temp, Temp-to-Hire &amp; Direct Hire | GetRecruiters Group",
-     "Hire recruiters, sourcers, talent acquisition leaders, and HR pros as Temp, Temp-to-Hire, or Direct Hire.",
-     HIRE, None, ""),
-    ("about.html", "About | GetRecruiters Group, a Division of NorthPoint",
-     "GetRecruiters Group, a division of NorthPoint Search Group, puts experienced recruiters to work for companies that are hiring.",
-     ABOUT, None, ""),
-    ("request-talent.html", "Get Started | GetRecruiters Group",
-     "Tell us what you're hiring for and we'll match you with a virtual recruiter or start the search for a recruiter to join your team.",
-     REQUEST, None, ""),
-    ("contact.html", "Contact | GetRecruiters Group",
-     "Call 404-250-0790 or send a message. Virtual recruiters and recruiter staffing from GetRecruiters Group.",
-     CONTACT, None, ""),
-    ("partners.html", "Partner Program | Refer &amp; Earn | GetRecruiters Group",
-     "Refer a company that needs recruiting help — earn 10% on Direct Hire placements and 25% of temp net spread.",
-     PARTNERS, None, ""),
-    ("salary-guide.html", "2027 Recruiter Salary Guide | GetRecruiters Group",
-     "Plan your 2027 recruiter hiring budget with salary asks and work preferences from 136 recruiter applicants in January–November 2026. Free download.",
-     SALARY, None, SALARY_HEAD),
 ]
 
 if __name__ == "__main__":
@@ -1437,3 +1435,5 @@ if __name__ == "__main__":
         html = head(file, title, desc, schema, extra) + NAV + body + FOOTER
         (OUT / file).write_text(fill(html), encoding="utf-8")
         print("wrote", file)
+    import runpy
+    runpy.run_path(str(Path(__file__).resolve().parent / "check_site.py"), run_name="__main__")

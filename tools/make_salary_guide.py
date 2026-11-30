@@ -69,7 +69,7 @@ WORDMARK = ('<span class="grl"><span class="gw">getrecruiters<svg viewBox="0 0 3
 
 CTA = """<section class="cta">
   <h2>Need 1 recruiter or a whole team?</h2>
-  <p>GetRecruiters finds recruiters and puts them to work. Hire as a Temp, Temp-to-Perm, or Direct Hire. We can payroll every hire, with benefits and 401(k) handled. You only pay when you hire.</p>
+  <p>GetRecruiters finds recruiters and puts them to work. Hire as a Temp, Temp-to-Hire, or Direct Hire. We can payroll every hire, with benefits and 401(k) handled. You only pay when you hire.</p>
   <a class="go" href="https://www.getrecruiters.com/request-talent.html" target="_blank" rel="noopener">Tell us who you need &rarr; getrecruiters.com</a>
 </section>"""
 
