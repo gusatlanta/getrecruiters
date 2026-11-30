@@ -1182,3 +1182,39 @@ footer a:hover, .footer-col a:hover, .footer-bottom a:hover { color: var(--teal-
   .team-photos img { position: static; width: 100%; height: 120px; }
   .team-titles { grid-template-columns: 1fr; }
 }
+
+/* Find Your Next Hire: white hero, one green button. */
+.home-hero { background: #fff; color: var(--text); }
+.home-hero h1 { color: var(--ink); font-weight: 600; white-space: normal; }
+.home-hero .land-sub { color: var(--text); }
+.home-hero-phone { color: var(--text); }
+.home-hero-phone a { color: var(--navy); }
+.find-form { display: grid; gap: 8px; max-width: 420px; margin-bottom: 8px; }
+.find-form label { font-weight: 600; font-size: .9rem; color: var(--ink); }
+.find-form input {
+  width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--border);
+  border-radius: 10px; font: 500 1rem var(--font-body); color: var(--ink); background: #fff;
+}
+.find-form .btn-find-talent { margin-top: 8px; }
+
+.preview-filters { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 24px; }
+.preview-row { display: grid; grid-template-columns: 1.4fr .8fr .6fr .6fr 1fr; gap: 12px; }
+.preview-skills-set { border: 0; margin: 8px 0 16px; padding: 0; }
+.preview-skills-set legend { font-weight: 700; margin-bottom: 8px; }
+#pf-skills { display: flex; flex-wrap: wrap; gap: 8px; }
+.preview-skill { display: inline-flex; align-items: center; gap: 6px; background: var(--off-white); border-radius: 999px; padding: 6px 10px; font-size: .9rem; }
+.preview-note { color: var(--text-muted); margin: 0; }
+.preview-status { margin: 8px 0 18px; min-height: 1.5rem; }
+.preview-status .btn { margin-top: 12px; }
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.preview-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+.preview-card img { width: 180px; height: auto; margin-bottom: 12px; }
+.preview-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.preview-card p { margin: 0 0 8px; color: var(--text-muted); }
+.preview-card ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.preview-card li { background: var(--off-white); border-radius: 999px; padding: 3px 8px; font-size: .8rem; }
+.preview-next { margin-top: 22px; }
+.preview-next a { color: var(--green); font-weight: 700; }
+@media (max-width: 800px) {
+  .preview-row { grid-template-columns: 1fr 1fr; }
+}

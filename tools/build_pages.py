@@ -439,11 +439,15 @@ HOME = '''
 <section class="home-hero">
   <div class="home-hero-inner">
     <div>
-      <h1><span class="w-bold">Get Recruiters</span><br><span class="w-light">for Anything</span></h1>
-      <p class="land-sub">The recruiters you need. Fast. We place contract, temp and direct hire recruiters for companies across the US and around the world. A division of NorthPoint Search Group.</p>
-      <div class="home-hero-btns">
-        <a class="btn-find-talent" href="request-talent.html">Get a Recruiter</a>
-      </div>
+      <h1>Find Your Next Hire</h1>
+      <p class="land-sub">We are a recruiting firm. Add a job title to preview candidates. A division of NorthPoint Search Group.</p>
+      <form class="find-form" action="preview.html" method="get">
+        <label for="find-title">Job title</label>
+        <input id="find-title" name="title" required placeholder="Recruiter" autocomplete="off">
+        <label for="find-zip">ZIP code</label>
+        <input id="find-zip" name="zip" inputmode="numeric" maxlength="5" placeholder="30303" autocomplete="postal-code">
+        <button class="btn-find-talent" type="submit">Preview candidates</button>
+      </form>
       <p class="home-hero-phone">Need someone soon? Call <a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a>.</p>
     </div>
     <div class="home-hero-photo">
@@ -1449,6 +1453,49 @@ AI = '''
 ''' + cta("Need a Recruiter to Run It?",
           "Scout works for your own recruiters and for every recruiter we place. Tell us what you're hiring for.")
 
+# ───────────────────────────── Preview candidates ─────────────────────────────
+PREVIEW_HEAD = '''
+  <script src="js/candidate-search.js" defer></script>'''
+
+PREVIEW = '''
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Preview candidates</div>
+    <h1>Preview candidates</h1>
+    <p>Filters come first. Names stay off this page. When you want to talk, use Get Started.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <form id="preview-filters" class="preview-filters">
+      <div class="preview-row">
+        <div class="form-group"><label for="pf-title">Job title</label><input id="pf-title" name="title" class="form-control" required placeholder="Recruiter"></div>
+        <div class="form-group"><label for="pf-zip">ZIP code</label><input id="pf-zip" name="zip" class="form-control" inputmode="numeric" maxlength="5" placeholder="30303"></div>
+        <div class="form-group"><label for="pf-miles">Miles</label>
+          <select id="pf-miles" name="miles" class="form-control">
+            <option value="25">25</option><option value="50" selected>50</option><option value="100">100</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="pf-years">Years</label>
+          <select id="pf-years" name="min_years" class="form-control">
+            <option value="">Any</option><option value="1">1+</option><option value="3">3+</option><option value="5">5+</option><option value="10">10+</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="pf-edu">Education</label><select id="pf-edu" name="edu" class="form-control"></select></div>
+      </div>
+      <fieldset class="preview-skills-set">
+        <legend>Skills</legend>
+        <div id="pf-skills"></div>
+      </fieldset>
+      <button class="btn btn-primary" type="submit">Preview candidates</button>
+    </form>
+    <div id="preview-status" class="preview-status" role="status"></div>
+    <div id="preview-grid" class="preview-grid" hidden></div>
+    <p class="preview-next"><a href="request-talent.html">Get Started</a> when you want a recruiter to follow up.</p>
+  </div>
+</section>
+'''
+
 # ───────────────────────────── Salary guide ─────────────────────────────
 SALARY_HEAD = '''
   <script src="js/salary-guide.js" defer></script>'''
@@ -1521,6 +1568,9 @@ SALARY = '''
 '''
 
 PAGES = [
+    ("preview.html", "Preview Candidates | GetRecruiters",
+     "Preview candidates by job title and ZIP. Names stay off this page.",
+     PREVIEW, None, PREVIEW_HEAD),
     ("index.html","Virtual Recruiters &amp; Recruiter Staffing | GetRecruiters Group",
      "Rent a dedicated virtual recruiter or hire recruiters for your team. Temp, temp-to-perm, or direct hire. Data centers, trades, healthcare, public accounting, financial services, and more.",
      HOME, None, HOME_HEAD),

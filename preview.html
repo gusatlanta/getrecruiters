@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/favicon-180.png">
+  <title>Preview Candidates | GetRecruiters</title>
+  <meta name="description" content="Preview candidates by job title and ZIP. Names stay off this page.">
+  <link rel="canonical" href="https://www.getrecruiters.com/preview.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GetRecruiters Group">
+  <meta property="og:title" content="Preview Candidates | GetRecruiters">
+  <meta property="og:description" content="Preview candidates by job title and ZIP. Names stay off this page.">
+  <meta property="og:url" content="https://www.getrecruiters.com/preview.html">
+  <meta property="og:image" content="https://www.getrecruiters.com/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preview Candidates | GetRecruiters">
+  <meta name="twitter:description" content="Preview candidates by job title and ZIP. Names stay off this page.">
+  <meta name="twitter:image" content="https://www.getrecruiters.com/img/og-image.png">
+  <meta name="theme-color" content="#ff6200">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.getrecruiters.com/#organization",
+      "name": "GetRecruiters Group",
+      "alternateName": [
+        "GetRecruiters",
+        "GetRecruiters.com"
+      ],
+      "url": "https://www.getrecruiters.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.getrecruiters.com/img/getrecruiters-logo.png"
+      },
+      "description": "GetRecruiters Group, a division of NorthPoint Search Group, provides dedicated virtual recruiters and places recruiters, sourcers, talent acquisition leaders, and HR professionals as temp, temp-to-perm, and direct hire — for data centers, construction and the skilled trades, healthcare, public accounting, financial services, and every other industry.",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "NorthPoint Search Group"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Atlanta",
+        "addressRegion": "GA",
+        "addressCountry": "US"
+      },
+      "telephone": [
+        "+1-404-250-0790",
+        "+1-678-777-5627"
+      ],
+      "email": "gus@stafffinancial.com",
+      "areaServed": [
+        "United States"
+      ],
+      "sameAs": []
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/candidate-search.js" defer></script>
+</head>
+<body>
+
+<!-- ── Navigation ───────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="GetRecruiters Group — home">
+      <img class="brand-mark" src="img/sfg-mark.png" alt="" width="38" height="45"><span class="brand-text"><span class="brand-name">GetRecruiters.com</span><span class="brand-tag">Recruiters for Anything</span></span>
+    </a>
+    <div class="nav-menu" id="navMenu">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="virtual-recruiters.html">Virtual Recruiters</a></li>
+        <li><a href="hire-recruiters.html">Hire Recruiters</a></li>
+        <li><a href="about.html#industries">Industries</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="partners.html">Partner Program</a></li>
+      </ul>
+      <div class="nav-ctas">
+        <a href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener" class="btn btn-outline-dark">Job Board</a>
+        <a href="request-talent.html" class="btn btn-primary">Get a Recruiter</a>
+      </div>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Preview candidates</div>
+    <h1>Preview candidates</h1>
+    <p>Filters come first. Names stay off this page. When you want to talk, use Get Started.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <form id="preview-filters" class="preview-filters">
+      <div class="preview-row">
+        <div class="form-group"><label for="pf-title">Job title</label><input id="pf-title" name="title" class="form-control" required placeholder="Recruiter"></div>
+        <div class="form-group"><label for="pf-zip">ZIP code</label><input id="pf-zip" name="zip" class="form-control" inputmode="numeric" maxlength="5" placeholder="30303"></div>
+        <div class="form-group"><label for="pf-miles">Miles</label>
+          <select id="pf-miles" name="miles" class="form-control">
+            <option value="25">25</option><option value="50" selected>50</option><option value="100">100</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="pf-years">Years</label>
+          <select id="pf-years" name="min_years" class="form-control">
+            <option value="">Any</option><option value="1">1+</option><option value="3">3+</option><option value="5">5+</option><option value="10">10+</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="pf-edu">Education</label><select id="pf-edu" name="edu" class="form-control"></select></div>
+      </div>
+      <fieldset class="preview-skills-set">
+        <legend>Skills</legend>
+        <div id="pf-skills"></div>
+      </fieldset>
+      <button class="btn btn-primary" type="submit">Preview candidates</button>
+    </form>
+    <div id="preview-status" class="preview-status" role="status"></div>
+    <div id="preview-grid" class="preview-grid" hidden></div>
+    <p class="preview-next"><a href="request-talent.html">Get Started</a> when you want a recruiter to follow up.</p>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-chip" aria-label="GetRecruiters Group — home">
+          <img class="brand-mark" src="img/sfg-mark.png" alt="" width="38" height="45"><span class="brand-text"><span class="brand-name">GetRecruiters.com</span><span class="brand-tag">Recruiters for Anything</span></span>
+        </a>
+        <p>Dedicated virtual recruiters and recruiter staffing — a division of NorthPoint Search Group, recruiting since 1998.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="virtual-recruiters.html">Virtual Recruiters</a></li>
+          <li><a href="hire-recruiters.html">Hire Recruiters</a></li>
+          <li><a href="ai-recruiting.html">AI Recruiting</a></li>
+          <li><a href="salary-guide.html">Salary Guide</a></li>
+          <li><a href="about.html#industries">Industries</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="partners.html">Partner Program</a></li>
+          <li><a href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener">Job Board ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:gus@stafffinancial.com">gus@stafffinancial.com</a></li>
+          <li><a href="tel:+14042500790">404-250-0790</a></li>
+          <li><a href="tel:+16787775627">678-777-5627</a></li>
+          <li><a href="contact.html">Send a Message</a></li>
+          <li><a href="request-talent.html">Get a Recruiter</a></li>
+          <li><span>Atlanta, GA · Serving clients nationwide</span></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>&copy; 2026 GetRecruiters Group, a division of NorthPoint Search Group. All rights reserved.</span>
+      <a href="contact.html">Privacy &amp; Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

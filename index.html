@@ -94,11 +94,15 @@
 <section class="home-hero">
   <div class="home-hero-inner">
     <div>
-      <h1><span class="w-bold">Get Recruiters</span><br><span class="w-light">for Anything</span></h1>
-      <p class="land-sub">The recruiters you need. Fast. We place contract, temp and direct hire recruiters for companies across the US and around the world. A division of NorthPoint Search Group.</p>
-      <div class="home-hero-btns">
-        <a class="btn-find-talent" href="request-talent.html">Get a Recruiter</a>
-      </div>
+      <h1>Find Your Next Hire</h1>
+      <p class="land-sub">We are a recruiting firm. Add a job title to preview candidates. A division of NorthPoint Search Group.</p>
+      <form class="find-form" action="preview.html" method="get">
+        <label for="find-title">Job title</label>
+        <input id="find-title" name="title" required placeholder="Recruiter" autocomplete="off">
+        <label for="find-zip">ZIP code</label>
+        <input id="find-zip" name="zip" inputmode="numeric" maxlength="5" placeholder="30303" autocomplete="postal-code">
+        <button class="btn-find-talent" type="submit">Preview candidates</button>
+      </form>
       <p class="home-hero-phone">Need someone soon? Call <a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a>.</p>
     </div>
     <div class="home-hero-photo">
