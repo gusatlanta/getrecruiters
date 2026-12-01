@@ -13,6 +13,8 @@
   var MAX_CARDS = 9;
   var MAX_RETRIES = 3;
   var BACKOFF_MS = [400, 900, 1800];
+  var WARM_INTERVAL_MS = 3000;
+  var WARM_LIMIT_MS = 60000;
 
   function cleanText(value, max) {
     var text = String(value == null ? "" : value).replace(/\s+/g, " ").trim();
@@ -39,7 +41,10 @@
     if (!data || data.ok === false) return { type: "busy", retry: false };
     var items = resultItems(data);
     if (!items) return { type: "busy", retry: false };
-    if (!items.length) return { type: "empty", retry: false };
+    if (!items.length) {
+      if (data.warming === true) return { type: "warming", retry: false };
+      return { type: "empty", retry: false };
+    }
     return { type: "results", retry: false, items: items.slice(0, MAX_CARDS), total: data.total };
   }
 
@@ -296,15 +301,30 @@
       gridEl.textContent = "";
       statusEl.textContent = "Looking for candidates.";
       var url = CANDIDATE_API + "/candidate-search?" + params.toString();
+      var started = Date.now();
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, "", "preview.html?" + params.toString());
       }
-      fetchWithRetry(url, signal).then(function (kind) {
-        if (signal && signal.aborted) return;
-        if (kind.type === "results") showResults(kind);
-        else if (kind.type === "empty") showEmpty();
-        else showBusy();
-      }).catch(function () {
+      function attempt() {
+        return fetchWithRetry(url, signal).then(function (kind) {
+          if (signal && signal.aborted) return;
+          if (kind.type === "results") {
+            showResults(kind);
+            return;
+          }
+          if (kind.type === "warming") {
+            statusEl.textContent = "Loading candidates…";
+            if (Date.now() - started >= WARM_LIMIT_MS) {
+              showBusy();
+              return;
+            }
+            return wait(WARM_INTERVAL_MS, signal).then(attempt);
+          }
+          if (kind.type === "empty") showEmpty();
+          else showBusy();
+        });
+      }
+      attempt().catch(function () {
         if (signal && signal.aborted) return;
         showBusy();
       });
@@ -328,6 +348,8 @@
   return {
     CANDIDATE_API: CANDIDATE_API,
     MAX_RETRIES: MAX_RETRIES,
+    WARM_INTERVAL_MS: WARM_INTERVAL_MS,
+    WARM_LIMIT_MS: WARM_LIMIT_MS,
     classify: classify,
     resultItems: resultItems,
     backoffMs: backoffMs,
