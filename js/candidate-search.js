@@ -1,6 +1,7 @@
 /* Preview candidates.
-   One base URL. Point this at the shared full-database search later.
-   Paths used today: /candidate-search and /search-filters. */
+   One base URL. The search is 100X's public candidate search with field=recruiting, the same
+   recruiter pool search-recruiters.html uses. It matches a job title and a city or state; it has
+   no ZIP radius. Years, education and skills are filtered here, on the first 100 results. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -9,12 +10,18 @@
   "use strict";
 
   var CANDIDATE_API = "https://100xrecruiting.com/api/public";
+  var SEARCH_PATH = "/candidates/search";
+  var FIELD = "recruiting";
+  var PER_PAGE = 100;
   var LOGO = "img/brand/GetRecruiters-Group.jpg";
   var MAX_CARDS = 9;
+  var MAX_SKILLS = 12;
   var MAX_RETRIES = 3;
   var BACKOFF_MS = [400, 900, 1800];
   var WARM_INTERVAL_MS = 3000;
   var WARM_LIMIT_MS = 60000;
+  /* Education is a minimum: Bachelors also keeps Masters and Doctorate. */
+  var EDUCATION = ["Associates", "Bachelors", "Masters", "Doctorate"];
 
   function cleanText(value, max) {
     var text = String(value == null ? "" : value).replace(/\s+/g, " ").trim();
@@ -45,22 +52,105 @@
       if (data.warming === true) return { type: "warming", retry: false };
       return { type: "empty", retry: false };
     }
-    return { type: "results", retry: false, items: items.slice(0, MAX_CARDS), total: data.total };
+    return { type: "results", retry: false, items: items, total: data.total, floor: data.total_is_floor === true };
   }
 
   function backoffMs(retryNumber) {
     return BACKOFF_MS[retryNumber - 1] || BACKOFF_MS[BACKOFF_MS.length - 1];
   }
 
-  function skillList(item) {
-    var raw = item && item.skills;
+  function searchUrl(title, location) {
+    var params = new URLSearchParams();
+    params.set("field", FIELD);
+    params.set("per", String(PER_PAGE));
+    params.set("title", cleanText(title, 80));
+    var place = cleanText(location, 60);
+    if (place) params.set("location", place);
+    return CANDIDATE_API + SEARCH_PATH + "?" + params.toString();
+  }
+
+  function labels(raw, max) {
     var parts = [];
     if (Array.isArray(raw)) parts = raw;
     else if (typeof raw === "string") parts = raw.split(",");
-    return parts.map(function (part) { return cleanText(part, 40); }).filter(Boolean).slice(0, 6);
+    return parts.map(function (part) {
+      if (part && typeof part === "object") part = part.name;
+      return cleanText(part, max || 40);
+    }).filter(Boolean);
+  }
+
+  function skillList(item) {
+    return labels(item && item.skills).slice(0, 6);
+  }
+
+  function skillKeys(item) {
+    var keys = {};
+    labels(item && item.skills, 60).concat(labels(item && item.systems, 60)).forEach(function (label) {
+      keys[label.toLowerCase()] = true;
+    });
+    return keys;
+  }
+
+  /* The most common skills and systems in the results, for the Skills checkboxes. */
+  function topSkills(items, max) {
+    var counts = {};
+    var names = {};
+    (items || []).forEach(function (item) {
+      var seen = {};
+      labels(item && item.skills, 60).concat(labels(item && item.systems, 60)).forEach(function (label) {
+        var key = label.toLowerCase();
+        if (seen[key]) return;
+        seen[key] = true;
+        counts[key] = (counts[key] || 0) + 1;
+        if (!names[key]) names[key] = label;
+      });
+    });
+    return Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || names[a].localeCompare(names[b]);
+    }).slice(0, max || MAX_SKILLS).map(function (key) { return names[key]; });
+  }
+
+  function eduLevel(item) {
+    var text = cleanText(item && (item.education_level || item.degree), 80).toLowerCase();
+    if (!text) return "";
+    if (/doctor|ph\.?d/.test(text)) return "Doctorate";
+    if (/master|mba/.test(text)) return "Masters";
+    if (/bachelor/.test(text)) return "Bachelors";
+    if (/associate/.test(text)) return "Associates";
+    if (/certif/.test(text)) return "Certification";
+    return "";
+  }
+
+  function yearsNumber(item) {
+    var years = item && item.years;
+    if (typeof years === "string" && /^\d+(\.\d+)?$/.test(years.trim())) years = Number(years.trim());
+    if (typeof years !== "number" || !isFinite(years) || years < 0) return null;
+    return years;
+  }
+
+  /* filters: { minYears: number|null, edu: "Bachelors"|"" , skills: [labels] } */
+  function filterRows(items, filters) {
+    var f = filters || {};
+    var minYears = typeof f.minYears === "number" && f.minYears > 0 ? f.minYears : null;
+    var eduRank = f.edu ? EDUCATION.indexOf(f.edu) : -1;
+    var wanted = (f.skills || []).map(function (s) { return String(s).toLowerCase(); });
+    return (items || []).filter(function (item) {
+      if (minYears !== null) {
+        var years = yearsNumber(item);
+        if (years === null || years < minYears) return false;
+      }
+      if (eduRank >= 0 && EDUCATION.indexOf(eduLevel(item)) < eduRank) return false;
+      if (wanted.length) {
+        var have = skillKeys(item);
+        if (!wanted.some(function (key) { return have[key]; })) return false;
+      }
+      return true;
+    });
   }
 
   function whereText(item) {
+    var place = cleanText(item && item.location, 80);
+    if (place) return place;
     var city = cleanText(item && item.city, 80);
     var state = cleanText(item && item.state, 40);
     if (city && state) return city + ", " + state;
@@ -68,11 +158,14 @@
   }
 
   function yearsText(item) {
-    var years = item && item.years;
-    if (typeof years === "string" && /^\d+$/.test(years.trim())) years = Number(years.trim());
-    if (typeof years !== "number" || !isFinite(years) || years < 0) return "";
+    var years = yearsNumber(item);
+    if (years === null) return "";
     var n = Math.round(years);
     return n === 1 ? "1 year" : n + " years";
+  }
+
+  function countText(n) {
+    return Number(n).toLocaleString("en-US");
   }
 
   function mount() {
@@ -82,33 +175,31 @@
     if (!form || !statusEl || !gridEl) return;
 
     var titleInput = document.getElementById("pf-title");
-    var zipInput = document.getElementById("pf-zip");
-    var milesInput = document.getElementById("pf-miles");
+    var locationInput = document.getElementById("pf-location");
     var yearsInput = document.getElementById("pf-years");
     var eduInput = document.getElementById("pf-edu");
     var skillsBox = document.getElementById("pf-skills");
     var active = null;
     var skillChoices = [];
 
-    function paramsFromForm() {
-      var params = new URLSearchParams();
-      params.set("title", cleanText(titleInput && titleInput.value, 80));
-      var zip = cleanText(zipInput && zipInput.value, 10);
-      if (/^\d{5}$/.test(zip)) {
-        params.set("zip", zip);
-        params.set("miles", (milesInput && milesInput.value) || "25");
-      }
-      if (yearsInput && yearsInput.value) params.set("min_years", yearsInput.value);
-      if (eduInput && eduInput.value) params.set("edu", eduInput.value);
+    function checkedSkills() {
       var picked = [];
       if (skillsBox) {
         skillsBox.querySelectorAll("input:checked").forEach(function (box) { picked.push(box.value); });
       }
-      if (picked.length) params.set("skills", picked.join(","));
-      return params;
+      return picked;
     }
 
-    function fillEducation(options) {
+    function currentFilters() {
+      var years = yearsInput && yearsInput.value ? Number(yearsInput.value) : null;
+      return {
+        minYears: typeof years === "number" && isFinite(years) ? years : null,
+        edu: (eduInput && eduInput.value) || "",
+        skills: checkedSkills()
+      };
+    }
+
+    function fillEducation() {
       if (!eduInput) return;
       var current = eduInput.value;
       eduInput.textContent = "";
@@ -116,11 +207,10 @@
       any.value = "";
       any.textContent = "Any";
       eduInput.appendChild(any);
-      (options || []).forEach(function (option) {
-        if (!option || !option.value) return;
+      EDUCATION.forEach(function (level) {
         var node = document.createElement("option");
-        node.value = option.value;
-        node.textContent = option.label || option.value;
+        node.value = level;
+        node.textContent = level === "Doctorate" ? level : level + " or higher";
         eduInput.appendChild(node);
       });
       eduInput.value = current;
@@ -129,12 +219,12 @@
     function renderSkills() {
       if (!skillsBox) return;
       var checked = {};
-      skillsBox.querySelectorAll("input:checked").forEach(function (box) { checked[box.value] = true; });
+      checkedSkills().forEach(function (skill) { checked[skill] = true; });
       skillsBox.textContent = "";
       if (!skillChoices.length) {
         var note = document.createElement("p");
         note.className = "preview-note";
-        note.textContent = "Skills load after you enter a job title.";
+        note.textContent = "Skills show after you search.";
         skillsBox.appendChild(note);
         return;
       }
@@ -166,12 +256,12 @@
       statusEl.appendChild(button);
     }
 
-    function showEmpty() {
+    function showEmpty(message) {
       gridEl.hidden = true;
       gridEl.textContent = "";
       statusEl.textContent = "";
       var text = document.createElement("p");
-      text.textContent = "No candidates match this search.";
+      text.textContent = message || "No candidates match this search.";
       statusEl.appendChild(text);
     }
 
@@ -187,10 +277,7 @@
       var heading = document.createElement("h3");
       heading.textContent = cleanText(item.title, 120) || "Candidate";
       card.appendChild(heading);
-      var where = whereText(item);
-      var years = yearsText(item);
-      var degree = cleanText(item.degree, 80);
-      var meta = [where, years, degree].filter(Boolean).join(" · ");
+      var meta = [whereText(item), yearsText(item), eduLevel(item)].filter(Boolean).join(" · ");
       if (meta) {
         var line = document.createElement("p");
         line.textContent = meta;
@@ -210,15 +297,29 @@
     }
 
     function showResults(kind) {
+      skillChoices = topSkills(kind.items, MAX_SKILLS);
+      renderSkills();
+      var filters = currentFilters();
+      var filtering = filters.minYears !== null || !!filters.edu || filters.skills.length > 0;
+      var rows = filtering ? filterRows(kind.items, filters) : kind.items;
+      if (!rows.length) {
+        showEmpty("No candidates match these filters.");
+        return;
+      }
+      var shown = rows.slice(0, MAX_CARDS);
+      var total = typeof kind.total === "number" ? kind.total : kind.items.length;
+      var loadedAll = kind.items.length >= total;
+      var line;
+      if (!filtering) line = shown.length + " of " + countText(total) + (kind.floor ? "+" : "") + " shown.";
+      else if (loadedAll) line = shown.length + " of " + countText(rows.length) + " shown.";
+      else line = shown.length + " shown from the top " + kind.items.length + " results.";
       statusEl.textContent = "";
       var count = document.createElement("p");
-      var shown = kind.items.length;
-      var total = typeof kind.total === "number" ? kind.total : shown;
-      count.textContent = shown + " of " + total + " shown. Names stay off this page.";
+      count.textContent = line + " Names stay off this page.";
       statusEl.appendChild(count);
       gridEl.hidden = false;
       gridEl.textContent = "";
-      kind.items.forEach(function (item) { gridEl.appendChild(renderCard(item)); });
+      shown.forEach(function (item) { gridEl.appendChild(renderCard(item)); });
     }
 
     function requestOnce(url, signal) {
@@ -265,45 +366,26 @@
       return once(1);
     }
 
-    function loadFilters() {
+    function runSearch() {
       var title = cleanText(titleInput && titleInput.value, 80);
       if (!title) {
-        skillChoices = [];
-        renderSkills();
-        return;
-      }
-      var url = CANDIDATE_API + "/search-filters?title=" + encodeURIComponent(title);
-      fetch(url, { headers: { Accept: "application/json" } }).then(function (res) {
-        if (!res.ok) throw new Error("filters");
-        return res.json();
-      }).then(function (data) {
-        skillChoices = Array.isArray(data.skills) ? data.skills.map(function (skill) {
-          return cleanText(skill, 60);
-        }).filter(Boolean) : [];
-        fillEducation(Array.isArray(data.education) ? data.education : []);
-        renderSkills();
-      }).catch(function () {
-        skillChoices = [];
-        renderSkills();
-      });
-    }
-
-    function runSearch() {
-      var params = paramsFromForm();
-      if (!params.get("title")) {
         statusEl.textContent = "Add a job title first.";
         return;
       }
+      var place = cleanText(locationInput && locationInput.value, 60);
       if (active) active.abort();
       active = typeof AbortController !== "undefined" ? new AbortController() : null;
       var signal = active ? active.signal : null;
       gridEl.hidden = true;
       gridEl.textContent = "";
       statusEl.textContent = "Looking for candidates.";
-      var url = CANDIDATE_API + "/candidate-search?" + params.toString();
+      var url = searchUrl(title, place);
       var started = Date.now();
       if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", "preview.html?" + params.toString());
+        var shown = new URLSearchParams();
+        shown.set("title", title);
+        if (place) shown.set("location", place);
+        window.history.replaceState(null, "", "preview.html?" + shown.toString());
       }
       function attempt() {
         return fetchWithRetry(url, signal).then(function (kind) {
@@ -334,14 +416,12 @@
       event.preventDefault();
       runSearch();
     });
-    if (titleInput) titleInput.addEventListener("change", loadFilters);
 
+    fillEducation();
+    renderSkills();
     var incoming = new URLSearchParams(window.location.search);
     if (titleInput && incoming.get("title")) titleInput.value = incoming.get("title");
-    if (zipInput && incoming.get("zip")) zipInput.value = incoming.get("zip");
-    if (milesInput && incoming.get("miles")) milesInput.value = incoming.get("miles");
-    if (yearsInput && incoming.get("min_years")) yearsInput.value = incoming.get("min_years");
-    loadFilters();
+    if (locationInput && incoming.get("location")) locationInput.value = incoming.get("location");
     if (incoming.get("title")) runSearch();
   }
 
@@ -353,6 +433,10 @@
     classify: classify,
     resultItems: resultItems,
     backoffMs: backoffMs,
+    searchUrl: searchUrl,
+    topSkills: topSkills,
+    filterRows: filterRows,
+    eduLevel: eduLevel,
     mount: mount
   };
 });

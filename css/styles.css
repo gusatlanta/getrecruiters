@@ -1198,7 +1198,7 @@ footer a:hover, .footer-col a:hover, .footer-bottom a:hover { color: var(--teal-
 .find-form .btn-find-talent { margin-top: 8px; }
 
 .preview-filters { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 24px; }
-.preview-row { display: grid; grid-template-columns: 1.4fr .8fr .6fr .6fr 1fr; gap: 12px; }
+.preview-row { display: grid; grid-template-columns: 1.4fr 1fr .6fr 1fr; gap: 12px; }
 .preview-skills-set { border: 0; margin: 8px 0 16px; padding: 0; }
 .preview-skills-set legend { font-weight: 700; margin-bottom: 8px; }
 #pf-skills { display: flex; flex-wrap: wrap; gap: 8px; }

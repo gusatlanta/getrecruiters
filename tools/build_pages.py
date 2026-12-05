@@ -537,8 +537,8 @@ HOME = '''
       <form class="find-form" action="preview.html" method="get">
         <label for="find-title">Job title</label>
         <input id="find-title" name="title" required placeholder="Recruiter" autocomplete="off">
-        <label for="find-zip">ZIP code</label>
-        <input id="find-zip" name="zip" inputmode="numeric" maxlength="5" placeholder="30303" autocomplete="postal-code">
+        <label for="find-location">City or state</label>
+        <input id="find-location" name="location" maxlength="60" placeholder="Atlanta, GA" autocomplete="off">
         <button class="btn-find-talent" type="submit">Preview candidates</button>
       </form>
       <p class="home-hero-phone">Need someone soon? Call <a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a>.</p>
@@ -1332,12 +1332,7 @@ PREVIEW = '''
     <form id="preview-filters" class="preview-filters">
       <div class="preview-row">
         <div class="form-group"><label for="pf-title">Job title</label><input id="pf-title" name="title" class="form-control" required placeholder="Recruiter"></div>
-        <div class="form-group"><label for="pf-zip">ZIP code</label><input id="pf-zip" name="zip" class="form-control" inputmode="numeric" maxlength="5" placeholder="30303"></div>
-        <div class="form-group"><label for="pf-miles">Miles</label>
-          <select id="pf-miles" name="miles" class="form-control">
-            <option value="25">25</option><option value="50" selected>50</option><option value="100">100</option>
-          </select>
-        </div>
+        <div class="form-group"><label for="pf-location">City or state</label><input id="pf-location" name="location" class="form-control" maxlength="60" placeholder="Atlanta, GA"></div>
         <div class="form-group"><label for="pf-years">Years</label>
           <select id="pf-years" name="min_years" class="form-control">
             <option value="">Any</option><option value="1">1+</option><option value="3">3+</option><option value="5">5+</option><option value="10">10+</option>
@@ -1452,7 +1447,7 @@ PAGES = [
      "Plan 2027 recruiter pay with asks from 136 applicants in our records, January through November 2026.",
      SALARY, None, SALARY_HEAD),
     ("preview.html", "Preview Candidates | GetRecruiters",
-     "Preview candidates by job title and ZIP. Names stay off this page.",
+     "Preview candidates by job title and city or state. Names stay off this page.",
      PREVIEW, None, PREVIEW_HEAD),
 ]
 
