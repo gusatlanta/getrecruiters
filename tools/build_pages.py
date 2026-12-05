@@ -304,8 +304,8 @@ def page_hero(crumb, h1, sub, photo, pos="center", extra=""):
 
 
 # The Hire Recruiters hero search box. search-recruiters.html is its own page (copied from
-# Staff Financial's /hire-talent/results/ search) and is NOT built here, so a menu or footer
-# change in this file has to be copied into it by hand.
+# Staff Financial's /hire-talent/results/ search). It is not built from a template here, but
+# sync_search_page() below swaps this file's head, menu and footer into it on every build.
 HIRE_SEARCH = '''
     <form class="hire-search" action="search-recruiters.html" method="get" role="search">
       <label class="hire-search-field">[[ico:search]]<input type="text" name="title" placeholder="Job title, like Technical Recruiter" aria-label="Job title" maxlength="90" autocomplete="off" required></label>
@@ -1456,10 +1456,37 @@ PAGES = [
      PREVIEW, None, PREVIEW_HEAD),
 ]
 
+SEARCH_FILE = "search-recruiters.html"
+SEARCH_TITLE = "Find Recruiter Talent | GetRecruiters"
+SEARCH_DESC = ("See recruiters who are ready to work for you: technical recruiters, sourcers and talent "
+               "acquisition pros. Filter by location, skills, education and years.")
+
+
+def sync_search_page():
+    """Give search-recruiters.html the shared head, menu and footer. Its own <style> block,
+    search hero, results and script are kept as they are."""
+    src = Path(__file__).resolve().parent.parent / SEARCH_FILE
+    if not src.exists():
+        return
+    html = src.read_text(encoding="utf-8")
+    style = re.search(r"\n  <style>.*?</style>", html, re.S)
+    nav = re.search(r"\n<!-- ── Navigation.*?</nav>\n", html, re.S)
+    foot = re.search(r"\n<!-- ── Footer.*?</footer>\n", html, re.S)
+    if not (nav and foot):
+        raise SystemExit(SEARCH_FILE + ": menu or footer markers not found")
+    top = head(SEARCH_FILE, SEARCH_TITLE, SEARCH_DESC, extra_head=style.group(0) if style else "")
+    menu = NAV.replace('<a href="hire-recruiters.html">', '<a href="hire-recruiters.html" class="active">', 1)
+    footer = FOOTER[:FOOTER.index("</footer>") + len("</footer>\n")]
+    out = fill(top + menu) + html[nav.end():foot.start()] + fill(footer) + html[foot.end():]
+    (OUT / SEARCH_FILE).write_text(out, encoding="utf-8")
+    print("synced", SEARCH_FILE)
+
+
 if __name__ == "__main__":
     for file, title, desc, body, schema, extra in PAGES:
         html = head(file, title, desc, schema, extra) + NAV + body + FOOTER
         (OUT / file).write_text(fill(html), encoding="utf-8")
         print("wrote", file)
+    sync_search_page()
     import runpy
     runpy.run_path(str(Path(__file__).resolve().parent / "check_site.py"), run_name="__main__")
