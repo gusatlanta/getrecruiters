@@ -88,11 +88,18 @@ NAV = '''
       <ul class="nav-links" id="navLinks">
         <li><a href="virtual-recruiters.html">Dedicated Recruiters</a></li>
         <li><a href="hire-recruiters.html">Hire Recruiters</a></li>
+        <li><a href="https://100xrecruiting.com/hiring-club/join?b=getrecruiters">Hiring Club</a></li>
         <li><a href="about.html#industries">Industries</a></li>
+        <li class="has-mega">
+          <a href="salary-guide.html">Hiring Insights <span class="chevron">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="salary-guide.html">2027 Recruiter Salary Guide</a>
+          </div>
+        </li>
         <li><a href="about.html">About</a></li>
-        <li><a href="partners.html">Partner Program</a></li>
       </ul>
       <div class="nav-ctas">
+        <a href="contact.html?topic=join-team#contact-form" class="btn btn-outline-dark">Join Our Team</a>
         <a href="{{JOB_BOARD}}" target="_blank" rel="noopener" class="btn btn-outline-dark">Job Board</a>
         <a href="request-talent.html" class="btn btn-primary">Get Started</a>
       </div>
@@ -122,7 +129,7 @@ FOOTER = '''
           <li><a href="salary-guide.html">Salary Guide</a></li>
           <li><a href="about.html#industries">Industries</a></li>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="partners.html">Partner Program</a></li>
+          <li><a href="contact.html?topic=join-team#contact-form">Join Our Team</a></li>
           <li><a href="{{JOB_BOARD}}" target="_blank" rel="noopener">Job Board ↗</a></li>
         </ul>
       </div>
@@ -161,7 +168,6 @@ CRUMBS = {
     "about.html": "About",
     "request-talent.html": "Get Started",
     "contact.html": "Contact",
-    "partners.html": "Partner Program",
     "salary-guide.html": "Salary Guide",
     "preview.html": "Preview candidates",
 }
@@ -283,7 +289,7 @@ def head(file, title, desc, extra_schema=None, extra_head=""):
 '''
 
 
-def page_hero(crumb, h1, sub, photo, pos="center"):
+def page_hero(crumb, h1, sub, photo, pos="center", extra=""):
     return f'''
 <!-- ── Page Hero ──────────────────────────────── -->
 <section class="page-hero">
@@ -291,10 +297,21 @@ def page_hero(crumb, h1, sub, photo, pos="center"):
   <div class="container">
     <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>{crumb}</div>
     <h1>{h1}</h1>
-    <p>{sub}</p>
+    <p>{sub}</p>{extra}
   </div>
 </section>
 '''
+
+
+# The Hire Recruiters hero search box. search-recruiters.html is its own page (copied from
+# Staff Financial's /hire-talent/results/ search) and is NOT built here, so a menu or footer
+# change in this file has to be copied into it by hand.
+HIRE_SEARCH = '''
+    <form class="hire-search" action="search-recruiters.html" method="get" role="search">
+      <label class="hire-search-field">[[ico:search]]<input type="text" name="title" placeholder="Job title, like Technical Recruiter" aria-label="Job title" maxlength="90" autocomplete="off" required></label>
+      <button type="submit" class="btn btn-primary">Search Talent</button>
+    </form>
+    <p class="hire-search-pop">See who is ready now: <a href="search-recruiters.html?title=Recruiter">Recruiter</a> · <a href="search-recruiters.html?title=Technical%20Recruiter">Technical Recruiter</a> · <a href="search-recruiters.html?title=Sourcer">Sourcer</a> · <a href="search-recruiters.html?title=Talent%20Acquisition%20Specialist">Talent Acquisition Specialist</a> · <a href="search-recruiters.html?title=Executive%20Recruiter">Executive Recruiter</a></p>'''
 
 
 CTA = '''
@@ -527,27 +544,14 @@ HOME = '''
       <p class="home-hero-phone">Need someone soon? Call <a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a>.</p>
     </div>
     <div class="home-hero-photo">
-      <!-- Photo already used on the virtual recruiters page. Unsplash License. https://unsplash.com/photos/1573496359142-b8d87734a5a2 -->
-      <img src="img/home-hero.webp" alt="Recruiter reviewing work on a laptop" width="900" height="1100">
+      <img src="img/getrecruiters-recruiter-hero.webp" alt="A recruiter in conversation across a table" width="900" height="1125" fetchpriority="high">
     </div>
-  </div>
-</section>
-
-<section class="home-pains" aria-label="Hiring pain points">
-  <div class="container">
-    <ul>
-      <li>An open recruiter seat is dragging on. <span class="fix">→ <a href="hire-recruiters.html#direct">See Direct Hire talent.</a></span></li>
-      <li>Open jobs are piling up. <span class="fix">→ <a href="hire-recruiters.html#temp">Book Temp talent who can start now.</a></span></li>
-      <li>Your team is buried in open jobs. <span class="fix">→ <a href="virtual-recruiters.html">Add a virtual recruiter.</a></span></li>
-      <li>You want to try a recruiter before you hire. <span class="fix">→ <a href="hire-recruiters.html#temp-to-hire">See Temp-to-Hire talent.</a></span></li>
-      <li>A big project needs a whole team. <span class="fix">→ <a href="virtual-recruiters.html#rpo">See project recruiting.</a></span></li>
-    </ul>
   </div>
 </section>
 
 <section class="home-band" id="insights">
   <div class="container">
-    <h2>Hiring Trends and Insights</h2>
+    <h2>Hiring Reports</h2>
     <div class="insight-wrap">
       <div class="insight-track" id="insightTrack">
         <a class="insight-card" href="salary-guide.html">
@@ -846,7 +850,7 @@ def title_groups():
 
 HIRE = page_hero("Hire Recruiters", "Hire <em>Recruiters</em> for Your Team",
                  "Recruiters, sourcers, talent leaders, and HR pros — as Temp, Temp-to-Hire, or Direct Hire.",
-                 "photo-1568992687947-868a62a9f521") + '''
+                 "photo-1568992687947-868a62a9f521", extra=HIRE_SEARCH) + '''
 <section class="section">
   <div class="container">
     <span class="section-kicker">Three Ways to Hire</span>
@@ -1108,9 +1112,17 @@ REQUEST = '''
 </section>
 
 <script>
-/* Card links arrive as ?candidate=GR-01 — note it in the form so we know who they asked about */
-(function(){var c=new URLSearchParams(location.search).get('candidate');if(!c||!/^[A-Z]{2}-\\d{1,3}$/.test(c))return;
-var n=document.getElementById('r-notes');if(n&&!n.value)n.value="I'd like to talk about candidate "+c+".";})();
+/* Card links arrive as ?candidate=GR-01 — note it in the form so we know who they asked about.
+   The recruiter talent search (search-recruiters.html) sends ?title=...&refs=id1,id2 (up to 5 picks). */
+(function(){var p=new URLSearchParams(location.search);var n=document.getElementById('r-notes');
+var c=p.get('candidate');if(c&&/^[A-Z]{2}-\\d{1,3}$/.test(c)&&n&&!n.value)n.value="I'd like to talk about candidate "+c+".";
+var t=(p.get('title')||'').replace(/\\s+/g,' ').trim().slice(0,90);
+var refs=(p.get('refs')||'').split(',').map(function(s){return s.trim();}).filter(function(s){return /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/.test(s);}).slice(0,5);
+if(n&&!n.value&&(t||refs.length))n.value=(refs.length>1?"I'd like to talk about these recruiters":refs.length?"I'd like to talk about this recruiter":"I'd like to talk about recruiter talent")+(t?" from my "+t+" search":"")+".";
+var form=document.querySelector('form[data-form="getrecruiters-request"]');if(!refs.length||!form)return;
+var h=document.createElement('input');h.type='hidden';h.name='candidate_refs';h.value=refs.join(', ');form.appendChild(h);
+var note=document.createElement('p');note.style.cssText='font-size:.9rem;color:#0e2240;background:#f5f8fb;border-radius:8px;padding:10px 12px;margin:0 0 14px;';
+note.textContent=refs.length===1?'1 recruiter on your shortlist':refs.length+' recruiters on your shortlist';form.insertBefore(note,form.firstChild);})();
 </script>
 
 <section style="background:var(--white);padding:48px 0;border-top:1px solid var(--border);">
@@ -1148,7 +1160,7 @@ CONTACT = page_hero("Contact", "Get in Touch",
         </div>
       </div>
 
-      <div class="form-card">
+      <div class="form-card" id="contact-form" style="scroll-margin-top: 100px;">
         <h3>Send Us a Message</h3>
         <p class="form-intro">We'll get back to you within one business day.</p>
         <form data-form="getrecruiters-contact">
@@ -1164,7 +1176,7 @@ CONTACT = page_hero("Contact", "Get in Touch",
             <div class="form-group"><label for="m-company">Company</label><input type="text" id="m-company" name="company" class="form-control"></div>
             <div class="form-group"><label for="m-topic">I'm…</label>
               <select id="m-topic" name="topic" class="form-control">
-                <option>Looking for recruiting help</option><option>A recruiter looking for a new role</option><option>Interested in the Partner Program</option><option>Something else</option>
+                <option>Looking for recruiting help</option><option>A recruiter looking for a new role</option><option value="Interested in joining the GetRecruiters team">Interested in joining your team</option><option>Something else</option>
               </select>
             </div>
           </div>
@@ -1177,9 +1189,26 @@ CONTACT = page_hero("Contact", "Get in Touch",
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  if (new URLSearchParams(location.search).get("topic") !== "join-team") return;
+  var card = document.getElementById("contact-form");
+  if (!card) return;
+  var topic = card.querySelector("#m-topic");
+  if (topic) topic.value = "Interested in joining the GetRecruiters team";
+  var title = card.querySelector("h2, h3");
+  if (title) title.textContent = "Join Our Team";
+  var intro = card.querySelector(".form-intro");
+  if (intro) intro.textContent = "Tell us about your recruiting experience and the roles or industries you know best.";
+})();
+</script>
 '''
 
 # ───────────────────────────── Partners ─────────────────────────────
+# Not built. Since PR #8 partners.html is a hand-written redirect to the Join Our Team
+# form (contact.html?topic=join-team). The old page is kept here, unused, until the owner
+# decides on the partner terms (10% / 25%).
 def feat(icon, h4, p):
     return f'''      <div class="trio-card">
         <div class="feature-icon">[[ico:{icon}]]</div>
@@ -1419,9 +1448,6 @@ PAGES = [
     ("contact.html", "Contact Our Recruiting Firm | GetRecruiters",
      "Call 404-250-0790 or send a message. GetRecruiters is a recruiting firm in Atlanta.",
      CONTACT, None, ""),
-    ("partners.html", "Partner With Our Recruiting Firm | GetRecruiters",
-     "Know a company that needs recruiters? Introduce them. We do the recruiting.",
-     PARTNERS, None, ""),
     ("salary-guide.html", "2027 Recruiter Salary Guide | GetRecruiters",
      "Plan 2027 recruiter pay with asks from 136 applicants in our records, January through November 2026.",
      SALARY, None, SALARY_HEAD),

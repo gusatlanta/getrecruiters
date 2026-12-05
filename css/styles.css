@@ -1218,3 +1218,21 @@ footer a:hover, .footer-col a:hover, .footer-bottom a:hover { color: var(--teal-
 @media (max-width: 800px) {
   .preview-row { grid-template-columns: 1fr 1fr; }
 }
+
+/* ── Hire Recruiters hero search: sends a job title to search-recruiters.html ── */
+.hire-search { display: flex; gap: 10px; margin-top: 22px; max-width: 36rem; }
+.hire-search-field {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 1.5px solid #c9d4e2; border-radius: 8px;
+  padding: 0 14px; min-height: 50px; color: var(--text-muted); cursor: text;
+}
+.hire-search-field:focus-within { border-color: var(--green); box-shadow: 0 0 0 4px rgba(20,108,67,.15); }
+.hire-search-field input {
+  flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+  font: 500 1rem var(--font-body); color: var(--ink); padding: 12px 0;
+}
+.hire-search-field input::placeholder { color: var(--text-muted); }
+.page-hero .hire-search-pop { margin-top: 12px; font-size: .92rem; line-height: 1.6; color: var(--text-muted); }
+.hire-search-pop a { color: var(--blue); font-weight: 600; white-space: nowrap; }
+.hire-search-pop a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .hire-search { flex-direction: column; } .hire-search .btn { width: 100%; } }
