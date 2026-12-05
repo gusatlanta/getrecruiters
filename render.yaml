@@ -1,5 +1,8 @@
-# Static site. Redirects are 301. Render serves a file before it applies a route,
-# so ai-recruiting.html is deleted and these rules send the old URLs to hire recruiters.
+# Static site. Render reads this file only for a service synced from it as a Blueprint.
+# The live getrecruiters.com service was set up in the dashboard (main had no render.yaml),
+# so ai-recruiting.html is kept as a noindex stub that sends visitors to hire-recruiters.html.
+# Render serves a file before it applies a route: to switch to these 301s (here or as
+# dashboard Redirect rules), delete the stub at the same time.
 services:
   - type: web
     name: getrecruiters

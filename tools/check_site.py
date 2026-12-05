@@ -39,7 +39,9 @@ def main():
             for match in rule.finditer(text):
                 line = text.count("\n", 0, match.start()) + 1
                 errors.append(f"{rel}:{line}: banned {match.group(0)!r}")
-        if path.suffix == ".html" and path.parent == ROOT:
+        # noindex pages (partners.html, ai-recruiting.html) are redirect stubs, not landing pages.
+        stub = re.search(r'<meta name="robots" content="noindex"', text)
+        if path.suffix == ".html" and path.parent == ROOT and not stub:
             title = re.search(r"<title>(.*?)</title>", text, re.S)
             meta = re.search(r'<meta name="description" content="(.*?)"', text, re.S)
             if not title:
