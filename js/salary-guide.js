@@ -29,10 +29,10 @@
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (d) {
-        if (!d.ok) { fail(d.error || 'Something went wrong. Please try again.'); return; }
+        if (!d.ok) { fail('Please call 404-250-0790.'); return; }
         form.hidden = true;
         document.getElementById('g-done').hidden = false;
       })
-      .catch(function () { fail('Network error. Please email gus@stafffinancial.com and we will send it.'); });
+      .catch(function () { fail('Please call 404-250-0790.'); });
   });
 })();

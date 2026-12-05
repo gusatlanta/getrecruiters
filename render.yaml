@@ -1,0 +1,25 @@
+# Static site. Render reads this file only for a service synced from it as a Blueprint.
+# The live getrecruiters.com service was set up in the dashboard (main had no render.yaml),
+# so ai-recruiting.html is kept as a noindex stub that sends visitors to hire-recruiters.html.
+# Render serves a file before it applies a route: to switch to these 301s (here or as
+# dashboard Redirect rules), delete the stub at the same time.
+services:
+  - type: web
+    name: getrecruiters
+    runtime: static
+    buildCommand: python3 tools/check_site.py
+    staticPublishPath: .
+    routes:
+      - type: redirect
+        source: /ai-recruiting
+        destination: /hire-recruiters
+      - type: redirect
+        source: /ai-recruiting.html
+        destination: /hire-recruiters
+      - type: redirect
+        source: /ai-recruiting/
+        destination: /hire-recruiters
+    headers:
+      - path: /downloads/*.pdf
+        name: X-Robots-Tag
+        value: noindex
