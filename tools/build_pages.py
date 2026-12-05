@@ -466,7 +466,7 @@ def bench_json():
 
 AUDIENCE_STEPS = '''<li><strong>We build your list</strong> — the exact people you want to hire.</li>
         <li><strong>We write the note with you</strong> and then invite people to apply.</li>
-        <li><strong>Candidates are invited to record an optional video intro.</strong></li>
+        <li><strong>Candidates are invited to record an optional 30-second video intro.</strong></li>
         <li><strong>We screen every person for you.</strong></li>
         <li><strong>You reach out directly</strong> — or we do it all for you.</li>'''
 
@@ -474,7 +474,7 @@ INCLUDED = ["A dedicated, full-time recruiting professional on your openings",
             "Recruiters who know your industry — data centers, the trades, healthcare, public accounting, financial services, and more",
             "Active and passive sourcing, plus access to our candidate database",
             "Your jobs posted across the major job boards and our private LinkedIn groups",
-            "Candidates are invited to record an optional video intro.",
+            "Candidates are invited to record an optional 30-second video intro.",
             "Screening questionnaire answers with every résumé",
             "Candidate skills testing, plus reference and background check coordination",
             "Works inside your ATS, inbox, and calendar — or runs the search on ours"]
@@ -738,7 +738,7 @@ VIRTUAL = page_hero("Virtual Recruiters", "Dedicated <em>Virtual Recruiters</em>
         </div>
         <div class="tool-card">
           <div class="tool-ico">[[ico:video]]</div>
-          <div><h4>Video intros</h4><p>Candidates are invited to record an optional video intro.</p></div>
+          <div><h4>Video intros</h4><p>Candidates are invited to record an optional 30-second video intro.</p></div>
         </div>
         <div class="tool-card">
           <div class="tool-ico">[[ico:wrench]]</div>
@@ -913,7 +913,7 @@ HIRE = page_hero("Hire Recruiters", "Hire <em>Recruiters</em> for Your Team",
     </div>
     <div class="feature-list">
       <div class="feature"><div class="feature-icon">[[ico:lock]]</div><div><h4>Confidential Representation</h4><p>Your name and employer stay hidden until you say yes to an introduction.</p></div></div>
-      <div class="feature"><div class="feature-icon">[[ico:video]]</div><div><h4>Optional video intro</h4><p>Candidates are invited to record an optional video intro.</p></div></div>
+      <div class="feature"><div class="feature-icon">[[ico:video]]</div><div><h4>Optional video intro</h4><p>Candidates are invited to record an optional 30-second video intro.</p></div></div>
       <div class="feature"><div class="feature-icon">[[ico:target]]</div><div><h4>Roles That Fit Your Specialty</h4><p>Data centers, trades, healthcare, accounting, finance — we call when it's a real match.</p></div></div>
     </div>
   </div>
@@ -971,7 +971,7 @@ ABOUT = page_hero("About Us", "About GetRecruiters",
     diff("users", "A Recruiter on Your Team", "Add a dedicated recruiter for your open jobs, or hire one as Temp, Temp-to-Hire, or Direct Hire."),
     diff("zap", "Fast Pipelines", "Our candidate database, the major job boards, and our private LinkedIn groups put candidates in front of you quickly."),
     diff("clipboard", "Custom Screening Questionnaires", "Every résumé arrives with the candidate's answers to your questions — before the first call."),
-    diff("video", "Video intros", "Candidates are invited to record an optional video intro."),
+    diff("video", "Video intros", "Candidates are invited to record an optional 30-second video intro."),
     diff("shield", "Guaranteed &amp; Fully Back-Officed", "Every Direct Hire is backed by our replacement guarantee, and every temp runs through our Employer of Record back office."),
 ]) + '''
     </div>
