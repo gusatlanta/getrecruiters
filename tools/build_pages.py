@@ -752,7 +752,7 @@ VIRTUAL = page_hero("Virtual Recruiters", "Dedicated <em>Virtual Recruiters</em>
       <div class="on-dark">
         <span class="pill-tag">Perfect Candidate Audience</span>
         <h3>Build the Perfect Candidate Audience</h3>
-        <div class="pay-when-hire pay-when-hire--dark">[[ico:check]] <span>No upfront cost — you only pay when we're successful: when you hire. <span class="pwh-2">And we can payroll them for you.</span></span></div>
+        <div class="pay-when-hire pay-when-hire--dark">[[ico:check]] <span>We can payroll them for you.</span></div>
         <p>We build a list for your HR or recruiting team with the exact people you want to hire — then invite them to apply.</p>
         <ol class="num-steps">
         ''' + AUDIENCE_STEPS + '''
@@ -769,7 +769,7 @@ VIRTUAL = page_hero("Virtual Recruiters", "Dedicated <em>Virtual Recruiters</em>
         </ul>
         <div class="fee">
           <div class="fee-label">We Help You the Entire Time</div>
-          <div class="fee-text"><strong style="color:var(--ink);">And you only pay when we're successful.</strong> Live office hours for any questions, plus membership in our <a href="https://www.skool.com/100xrecruiting" target="_blank" rel="noopener">100X Recruiting community on Skool</a>.</div>
+          <div class="fee-text">Live office hours for any questions, plus membership in our <a href="https://www.skool.com/100xrecruiting" target="_blank" rel="noopener">100X Recruiting community on Skool</a>.</div>
         </div>
       </div>
     </div>
