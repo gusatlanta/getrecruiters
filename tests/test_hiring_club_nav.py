@@ -47,8 +47,15 @@ class HiringClubNavTest(unittest.TestCase):
                 rel,
             )
             self.assertIn("$249", text, rel)
+            later = "Join by Dec 31, then $399."
+            price_at = text.index('<p class="jtc-price">')
+            later_at = text.index(later, price_at)
+            button_at = text.index('class="jtc-btn"', later_at)
+            self.assertLess(price_at, later_at, rel)
+            self.assertLess(later_at, button_at, rel)
             self.assertNotIn("After December 31", text, rel)
-            self.assertNotIn("$399", text, rel)
+            generator = (ROOT / "tools" / "build_pages.py").read_text(encoding="utf-8")
+            self.assertIn(later, generator)
 
 
 
