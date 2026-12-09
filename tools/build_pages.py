@@ -566,7 +566,7 @@ HOME = '''
   @media(max-width:800px){.jtc-inner{grid-template-columns:1fr;padding:36px 18px;gap:24px;}}
 </style>
 
-<!-- JOIN_THE_CLUB_v1. Headline and bullets are this brand's door in hiring_club.JOIN_PITCH. Price is $249 a year. -->
+<!-- JOIN_THE_CLUB_v1. Headline and bullets are this brand's door in hiring_club.JOIN_PITCH. Price is $995 a year. -->
 <section class="jtc" id="join-the-club" aria-labelledby="jtcH">
   <div class="jtc-inner">
     <div>
@@ -580,8 +580,8 @@ HOME = '''
       </ul>
     </div>
     <div class="jtc-card">
-      <p class="jtc-price">$249 <span class="jtc-per">a year</span></p>
-      <p class="jtc-later">Join by Dec 31, then $399.</p>
+      <p class="jtc-price">$995 <span class="jtc-per">a year</span></p>
+      <p class="jtc-later">One plan. A year of membership.</p>
       <a class="jtc-btn" href="https://100xrecruiting.com/hiring-club/join?b=getrecruiters">Join the Club</a>
     </div>
   </div>

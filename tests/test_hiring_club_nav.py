@@ -46,8 +46,8 @@ class HiringClubNavTest(unittest.TestCase):
                 text,
                 rel,
             )
-            self.assertIn("$249", text, rel)
-            later = "Join by Dec 31, then $399."
+            self.assertIn("$995", text, rel)
+            later = "One plan. A year of membership."
             price_at = text.index('<p class="jtc-price">')
             later_at = text.index(later, price_at)
             button_at = text.index('class="jtc-btn"', later_at)
