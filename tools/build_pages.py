@@ -250,6 +250,18 @@ def graph_for(file, title, desc):
     return graph
 
 
+# GA4: the Google tag for getrecruiters.com (G-R059F3WQJV), placed right before </head> on every page.
+GA4_TAG = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R059F3WQJV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R059F3WQJV');
+</script>
+"""
+
+
 def head(file, title, desc, extra_schema=None, extra_head=""):
     url = page_url(file)
     graph = graph_for(file, title, desc) + (extra_schema or [])
@@ -284,7 +296,7 @@ def head(file, title, desc, extra_schema=None, extra_head=""):
 {schema}
   </script>
   <link rel="stylesheet" href="css/styles.css">{extra_head}
-</head>
+{GA4_TAG}</head>
 <body>
 '''
 

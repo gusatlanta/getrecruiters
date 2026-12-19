@@ -21,6 +21,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "downloads" / "getrecruiters-salary-guide-recruiters.html"
 
+# GA4: the getrecruiters.com Google tag, placed right before </head> (same snippet as tools/build_pages.py).
+_END = "<" + "/script>"
+GA4_TAG = (
+    "<!-- Google tag (gtag.js) -->\n"
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=G-R059F3WQJV">' + _END + "\n"
+    "<script>\n"
+    "  window.dataLayer = window.dataLayer || [];\n"
+    "  function gtag(){dataLayer.push(arguments);}\n"
+    "  gtag('js', new Date());\n"
+    "  gtag('config', 'G-R059F3WQJV');\n" + _END + "\n"
+)
+
 TOKENS = """:root {
   --ink:#1F1F1F; --navy:#551B00; --panel:#FFFFFF; --blue:#C2410C; --cyan:#FF6200; --band:#FFD6BA;
   --paper: #FFFFFF; --wash: #FFF7F2; --muted: #5A504A; --rule: #F1E3D9;
@@ -126,6 +138,7 @@ def main():
     if old:
         sys.exit(f"an older year is still in the guide: {sorted(set(old))}")
 
+    html = html.replace("</head>", GA4_TAG + "</head>", 1)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     print("wrote", OUT)
