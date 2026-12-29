@@ -7,6 +7,8 @@
   var err = document.getElementById('g-err');
   var btn = document.getElementById('g-go');
 
+  var sum = window.LeadMath ? window.LeadMath(form) : null;
+
   function fail(message) {
     btn.disabled = false;
     btn.textContent = LABEL;
@@ -23,13 +25,19 @@
       err.hidden = false;
       return;
     }
+    if (sum && sum.blank()) return;
+    if (sum) data.cf_turnstile_response = sum.value();
     btn.disabled = true;
     btn.textContent = 'One moment…';
     err.hidden = true;
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (d) {
-        if (!d.ok) { fail('Please call 404-250-0790.'); return; }
+        if (!d.ok) {
+          if (sum) sum.fresh();
+          fail(d.reason === 'math' ? d.message : 'Please call 404-250-0790.');
+          return;
+        }
         form.hidden = true;
         document.getElementById('g-done').hidden = false;
       })
