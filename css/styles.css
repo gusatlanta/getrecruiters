@@ -1285,3 +1285,41 @@ footer a:hover, .footer-col a:hover, .footer-bottom a:hover { color: var(--teal-
 @media (max-width: 560px) {
   .job-card .btn { width: 100%; }
 }
+
+/* Homepage: job search and lead form above the fold. */
+.home-hero-split .home-hero-tools {
+  grid-template-columns: 1.05fr .95fr;
+  min-height: 0;
+  padding-top: 36px;
+  padding-bottom: 36px;
+  align-items: start;
+}
+.home-hero-split h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 8px; }
+.home-hero-split .land-sub { margin-bottom: 16px; }
+.job-search { display: grid; gap: 10px; max-width: 460px; }
+.job-search-field { display: grid; gap: 4px; font-weight: 600; color: var(--ink); font-size: .9rem; }
+.job-search-field input {
+  min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--border);
+  border-radius: 999px; font: 500 1rem var(--font-body); color: var(--ink); background: #fff;
+}
+.job-search .btn-find-talent, .job-search .btn { justify-self: start; }
+.job-search-results { max-width: 640px; margin: 12px 0; }
+.lead-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px 18px; box-shadow: var(--shadow-sm);
+}
+.lead-card h2 { font-size: 1.25rem; margin: 0 0 6px; }
+.lead-card p { margin: 0 0 10px; color: var(--text); font-size: .92rem; }
+.lead-card form { display: grid; gap: 8px; }
+.lead-card label { display: grid; gap: 3px; font-weight: 600; font-size: .86rem; color: var(--ink); }
+.lead-card input {
+  min-height: 40px; padding: 8px 10px; border: 1.5px solid var(--border);
+  border-radius: 8px; font: 500 .95rem var(--font-body);
+}
+.lead-card .btn { justify-self: start; }
+.lead-status { min-height: 1.2em; margin: 0; font-weight: 600; color: var(--green); }
+.no-matches { font-size: 1.05rem; }
+.no-matches a { color: var(--blue); font-weight: 700; text-decoration: underline; }
+@media (max-width: 800px) {
+  .home-hero-split .home-hero-tools { grid-template-columns: 1fr; }
+}
