@@ -39,18 +39,20 @@
 
 <main class="container">
   <section class="jobs-hero">
-    <h1>Recruiter jobs</h1>
-    <p>These are jobs for in-house recruiters. The company is hiring its own recruiter. Jobs are in Atlanta or remote, and 30 days old or less.</p>
-    <p class="jobs-note">Check the company page before you write. A job drops off after the remove-after date.</p>
-    <div class="jobs-toolbar">
-      <label for="jobPlace">Show</label>
-      <select id="jobPlace" aria-label="Show jobs">
-        <option value="">Atlanta and remote</option>
-        <option value="Atlanta">Atlanta</option>
-        <option value="Remote">Remote</option>
-      </select>
-    </div>
-    <p class="jobs-count" id="jobCount">Loading jobs…</p>
+    <h1>Search current jobs</h1>
+    <p>These results come from live company career pages. Check the job page before you apply.</p>
+    <form class="job-search job-search-results" id="jobSearch" action="recruiter-jobs.html" method="get">
+      <label class="job-search-field">
+        <span>Job title</span>
+        <input name="title" type="text" placeholder="Recruiter" autocomplete="off">
+      </label>
+      <label class="job-search-field">
+        <span>City or remote</span>
+        <input name="loc" type="text" maxlength="60" placeholder="Atlanta" autocomplete="off">
+      </label>
+      <button class="btn btn-primary" type="submit">Search current jobs</button>
+    </form>
+    <p class="jobs-count" id="jobCount"></p>
     <p class="jobs-links"><a href="how-to-reach-out.html">How to reach out</a> · <a href="for-recruiters.html">For recruiters</a></p>
   </section>
   <div class="job-grid" id="jobGrid"></div>

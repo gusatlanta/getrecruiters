@@ -143,25 +143,44 @@
   </div>
 </nav>
 
-<section class="home-hero">
-  <div class="home-hero-inner">
+<section class="home-hero home-hero-split">
+  <div class="home-hero-inner home-hero-tools">
     <div>
-      <h1>Find Your Next Hire</h1>
-      <p class="land-sub">We are a recruiting firm. Add a job title to preview candidates. A division of NorthPoint Search Group.</p>
-      <form class="find-form" action="preview.html" method="get">
-        <label for="find-title">Job title</label>
-        <input id="find-title" name="title" required placeholder="Recruiter" autocomplete="off">
-        <label for="find-location">City or state</label>
-        <input id="find-location" name="location" maxlength="60" placeholder="Atlanta, GA" autocomplete="off">
-        <button class="btn-find-talent" type="submit">Preview candidates</button>
+      <h1>Search current jobs</h1>
+      <p class="land-sub">Type a job title and a city. We look up recruiter jobs that are open now.</p>
+      <form class="job-search" action="recruiter-jobs.html" method="get">
+        <label class="job-search-field">
+          <span>Job title</span>
+          <input id="job-title" name="title" type="text" placeholder="Recruiter" autocomplete="off">
+        </label>
+        <label class="job-search-field">
+          <span>City or remote</span>
+          <input id="job-loc" name="loc" type="text" maxlength="60" placeholder="Atlanta" autocomplete="off">
+        </label>
+        <button class="btn-find-talent" type="submit">Search current jobs</button>
       </form>
-      <p class="home-hero-phone">Need someone soon? Call <a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a>.</p>
+      <p class="home-hero-phone">Need a person soon? Call <a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a>.</p>
     </div>
-    <div class="home-hero-photo">
-      <img src="img/getrecruiters-recruiter-hero.webp" alt="A recruiter in conversation across a table" width="900" height="1125" fetchpriority="high">
+    <div class="lead-card">
+      <h2>Ask for a recruiter</h2>
+      <p>Tell us who you need. We save the note. We do not email you from this form.</p>
+      <form id="homeLead" novalidate>
+        <label>Company <input name="company" required autocomplete="organization"></label>
+        <label>Name <input name="name" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Phone <input name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Role <input name="role" required placeholder="Recruiter" autocomplete="off"></label>
+        <label class="math-check"><span id="mathQuestion">Loading the math question…</span>
+          <input id="mathAnswer" name="answer" inputmode="numeric" autocomplete="off" required>
+        </label>
+        <div id="turnstileBox" hidden></div>
+        <button class="btn btn-primary" type="submit">Send request</button>
+        <p class="lead-status" id="leadStatus" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
+<script src="js/home-lead.js"></script>
 
 <section class="home-band" id="insights">
   <div class="container">
